@@ -819,3 +819,24 @@ body.studying .dashboard-summary,body.studying .booklet-tools { display:none; }
 .quiz-word { margin-bottom:16px; }
 @media (max-width:900px) { .flashcard,.quiz-panel { min-height:430px; } }
 @media (max-width:560px) { .flashcard,.quiz-panel { min-height:420px; } }
+
+/* Align smaller flashcard + quiz with the left vocabulary column */
+.flashcard-layout { align-items:start; }
+.word-column { height:auto; }
+.word-list { max-height:none; overflow:visible; }
+.study-right { display:flex; flex-direction:column; gap:18px; align-self:start; }
+.flashcard,.quiz-panel { min-height:380px; height:auto; }
+.flashcard { padding:24px 30px; }
+.flashcard-label { margin-top:14px; }
+.flashcard h3 { font-size:clamp(2.5rem,5vw,4rem); }
+.flash-reading { font-size:1.2rem; }
+.flash-meaning { margin:14px auto; padding:13px; }
+.flash-counts { margin-top:14px; }
+.quiz-panel { padding:24px 30px; }
+.quiz-head h3 { font-size:1.8rem; }
+.quiz-question { margin-top:12px; }
+.quiz-word { margin-bottom:12px; font-size:2rem; }
+.quiz-options button { padding:12px 14px; }
+.quiz-feedback { margin:12px 0; }
+@media (max-width:900px) { .flashcard,.quiz-panel { min-height:360px; } }
+@media (max-width:560px) { .flashcard,.quiz-panel { min-height:340px; } }
