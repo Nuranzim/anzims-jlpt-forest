@@ -685,3 +685,5 @@ body { background: radial-gradient(circle at top right, rgba(159,214,174,.22), t
 }
 .progress-days { justify-content: flex-start; gap: 10px; flex-wrap: wrap; }
 .progress-days span { width: auto; height: auto; padding: 6px 10px; border-radius: 999px; font-size: .85rem; }
+.resume-button { margin-top: 14px; border: 0; border-radius: 999px; padding: 11px 16px; background: var(--deep-green); color: #fff; font-weight: 950; cursor: pointer; box-shadow: 0 10px 22px rgba(23,77,49,.18); }
+.resume-button:hover { transform: translateY(-2px); }

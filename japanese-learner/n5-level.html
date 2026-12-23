@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JLPT N5 vocabulary booklets: 802 words in calm, ad-free daily sets of 20 for busy students and workers.">
   <title>N5 Level | Nursworld</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=20261224-progress9">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261224-resume10">
 </head>
 <body class="booklet-page">
   <header class="site-header">
@@ -64,7 +64,7 @@
       <div class="progress-box">
         <div class="progress-label"><strong id="progressText">0 of 802 words learned</strong><span id="progressPercent">0% complete</span></div>
         <div class="progress-track"><span id="progressBar"></span></div>
-        <div class="progress-days"><span id="dueReview">0 to review today</span><span>Saved on this device</span></div>
+        <div class="progress-days"><span id="dueReview">0 to review today</span><span>Saved on this device</span></div><button type="button" class="resume-button" id="resumeButton">▶ Continue where I stopped</button>
       </div>
     </section>
 
@@ -96,11 +96,11 @@
     <strong>Nursworld</strong>
     <span>Free, ad-free Japanese learning for calm, steady progress.</span>
   </footer>
-    <script src="../assets/n5-vocab-1.js?v=20261224-progress9"></script>
-  <script src="../assets/n5-vocab-2.js?v=20261224-progress9"></script>
-  <script src="../assets/n5-vocab-3.js?v=20261224-progress9"></script>
-  <script src="../assets/n5-vocab-4.js?v=20261224-progress9"></script>
-  <script src="../assets/app.js?v=20261224-progress9"></script>
+    <script src="../assets/n5-vocab-1.js?v=20261224-resume10"></script>
+  <script src="../assets/n5-vocab-2.js?v=20261224-resume10"></script>
+  <script src="../assets/n5-vocab-3.js?v=20261224-resume10"></script>
+  <script src="../assets/n5-vocab-4.js?v=20261224-resume10"></script>
+  <script src="../assets/app.js?v=20261224-resume10"></script>
   <script>
     const words = window.N5_VOCAB || [];
     const perBooklet = 20;
@@ -195,6 +195,7 @@
       button.classList.add('active');
       localStorage.setItem('nursworld-learner-type', button.dataset.learner);
     }));
+    document.getElementById('resumeButton').addEventListener('click', () => document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }));
     render();
   </script>
 </body>
