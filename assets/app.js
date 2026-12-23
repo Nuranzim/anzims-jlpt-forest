@@ -224,3 +224,39 @@ const revealObserver = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));
+
+// Responsive mobile navigation for phones, tablets, laptops, and desktops.
+(() => {
+  const header = document.querySelector(".site-header");
+  const nav = header?.querySelector("nav");
+  if (!header || !nav || header.querySelector(".menu-toggle")) return;
+
+  const toggle = document.createElement("button");
+  toggle.className = "menu-toggle";
+  toggle.type = "button";
+  toggle.textContent = "☰";
+  toggle.setAttribute("aria-label", "Open navigation menu");
+  toggle.setAttribute("aria-expanded", "false");
+  header.insertBefore(toggle, nav);
+
+  const closeMenu = () => {
+    header.classList.remove("nav-open");
+    toggle.textContent = "☰";
+    toggle.setAttribute("aria-label", "Open navigation menu");
+    toggle.setAttribute("aria-expanded", "false");
+  };
+
+  toggle.addEventListener("click", () => {
+    const open = header.classList.toggle("nav-open");
+    toggle.textContent = open ? "×" : "☰";
+    toggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+    toggle.setAttribute("aria-expanded", String(open));
+  });
+  nav.querySelectorAll("a").forEach(link => link.addEventListener("click", closeMenu));
+  document.addEventListener("click", event => {
+    if (!header.contains(event.target)) closeMenu();
+  });
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 820) closeMenu();
+  });
+})();
