@@ -768,3 +768,12 @@ body { background: radial-gradient(circle at top right, rgba(159,214,174,.22), t
 .quiz-feedback { min-height:1.6em; margin:18px 0; font-weight:950; }
 .motivation-banner { margin-top:28px; padding:24px; border:2px dashed rgba(47,125,79,.42); border-radius:22px; background:linear-gradient(135deg,#eef7e9,#fff8e6); color:var(--deep-green); font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.25rem,2.4vw,1.8rem); font-weight:800; line-height:1.45; text-align:center; }
 @media (max-width:560px) { .quiz-options { grid-template-columns:1fr; } }
+
+/* Separate booklet study view */
+.study-panel { display:none; }
+body.studying .study-panel { display:block; }
+body.studying .personal-panel,
+body.studying #bookletsSection { display:none; }
+.study-head-actions { display:flex; gap:10px; flex-wrap:wrap; }
+.flash-counts { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; max-width:760px; margin:20px auto 0; }
+.flash-counts span { padding:9px 13px; border-radius:999px; background:#eef3ea; color:var(--deep-green); font-weight:900; }

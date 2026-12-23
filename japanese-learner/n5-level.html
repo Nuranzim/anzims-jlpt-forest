@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JLPT N5 vocabulary booklets: 802 words in calm, ad-free daily sets of 20 for busy students and workers.">
   <title>N5 Level | Nursworld</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=20261224-quiz12">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261224-studyview13">
 </head>
 <body class="booklet-page">
   <header class="site-header">
@@ -67,7 +67,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="bookletsTitle">
+    <section aria-labelledby="bookletsTitle" id="bookletsSection">
       <div class="booklet-section-head">
         <h2 id="bookletsTitle">Choose your booklet</h2>
         <p>4 booklets in each row · 20 words in each booklet</p>
@@ -82,7 +82,7 @@
           <h2 id="studyTitle">Booklet 1</h2>
           <p id="studyMeta">Words N5-01 to N5-20</p>
         </div>
-        <button class="button secondary" type="button" id="markBooklet">✓ Mark booklet complete</button>
+        <div class="study-head-actions"><button class="button secondary" type="button" id="backToBooklets">← All booklets</button><button class="button secondary" type="button" id="markBooklet">✓ Mark booklet complete</button></div>
       </div>
       <div class="flashcard-layout">
         <aside class="word-column" aria-label="Words in this booklet">
@@ -103,6 +103,7 @@
             <button type="button" class="flash-action memorized" id="memorizedButton">✓ I memorized</button>
             <button type="button" class="flash-action unknown" id="unknownButton">? I don't know</button>
           </div>
+          <div class="flash-counts" id="flashCounts"><span>↻ Review: <strong id="reviewCount">0</strong></span><span>✓ Memorized: <strong id="memorizedCount">0</strong></span><span>? Don't know: <strong id="unknownCount">0</strong></span><span>Due today: <strong id="dueCount">0</strong></span></div>
           <div class="flash-nav">
             <button type="button" id="prevWord">← Previous word</button>
             <button type="button" id="nextWord">Next word →</button>
@@ -152,11 +153,11 @@
       <button type="submit">Send message</button>
     </form>
   </footer>
-    <script src="../assets/n5-vocab-1.js?v=20261224-quiz12"></script>
-  <script src="../assets/n5-vocab-2.js?v=20261224-quiz12"></script>
-  <script src="../assets/n5-vocab-3.js?v=20261224-quiz12"></script>
-  <script src="../assets/n5-vocab-4.js?v=20261224-quiz12"></script>
-  <script src="../assets/app.js?v=20261224-quiz12"></script>
+    <script src="../assets/n5-vocab-1.js?v=20261224-studyview13"></script>
+  <script src="../assets/n5-vocab-2.js?v=20261224-studyview13"></script>
+  <script src="../assets/n5-vocab-3.js?v=20261224-studyview13"></script>
+  <script src="../assets/n5-vocab-4.js?v=20261224-studyview13"></script>
+  <script src="../assets/app.js?v=20261224-studyview13"></script>
   <script>
     const words = window.N5_VOCAB || [];
     const perBooklet = 20;
@@ -187,6 +188,12 @@
       document.getElementById('progressBar').style.width = pct + '%';
       const due = Object.values(progress).filter(item => item.nextReview <= Date.now()).length;
       document.getElementById('dueReview').textContent = `${due} to review today`;
+      const slice = words.slice(current * perBooklet, (current + 1) * perBooklet);
+      const statuses = slice.map(w => progress[w.n]?.status);
+      document.getElementById('reviewCount').textContent = statuses.filter(x => x === 'review').length;
+      document.getElementById('memorizedCount').textContent = slice.filter(w => learned.has(w.n)).length;
+      document.getElementById('unknownCount').textContent = statuses.filter(x => x === 'unknown').length;
+      document.getElementById('dueCount').textContent = due;
     }
     function renderBooklets() {
       grid.innerHTML = '';
@@ -198,7 +205,7 @@
         button.type = 'button';
         button.className = 'booklet-card' + (i === current ? ' active' : '') + (done === slice.length ? ' complete' : '');
         button.innerHTML = `<span class="booklet-icon">📖</span><span class="booklet-week">Week ${week} · Day ${day}</span><strong>Booklet ${i + 1}</strong><span>${slice[0].code} – ${slice[slice.length - 1].code}</span><span class="booklet-count">${slice.length} words</span><span class="booklet-progress"><i style="width:${slice.length ? done / slice.length * 100 : 0}%"></i></span><span class="booklet-status">${done === slice.length ? '✓ Complete' : done ? `${done}/${slice.length} learned` : 'Start learning →'}</span>`;
-        button.addEventListener('click', () => { current = i; currentWord = 0; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        button.addEventListener('click', () => { current = i; currentWord = 0; quizWordIndex = 0; save(); render(); showStudy(); });
         grid.appendChild(button);
       }
     }
@@ -244,6 +251,14 @@
       currentWord = Math.max(0, Math.min(currentWord + step, slice.length - 1));
       save(); render();
     }
+    function showStudy() {
+      document.body.classList.add('studying');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showBooklets() {
+      document.body.classList.remove('studying');
+      document.getElementById('bookletsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
     let quizWordIndex = 0;
     let quizScore = 0;
     let quizAnswered = 0;
@@ -280,7 +295,7 @@
     }
     function render() { renderBooklets(); renderStudy(); renderQuiz(); updateProgress(); }
     document.getElementById('prevBooklet').addEventListener('click', () => { if (current > 0) { current--; currentWord = 0; save(); render(); } });
-    document.getElementById('nextBooklet').addEventListener('click', () => { if (current < bookletCount - 1) { current++; currentWord = 0; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth' }); } });
+    document.getElementById('nextBooklet').addEventListener('click', () => { if (current < bookletCount - 1) { current++; currentWord = 0; save(); render(); showStudy(); } });
     document.getElementById('markBooklet').addEventListener('click', () => {
       words.slice(current * perBooklet, (current + 1) * perBooklet).forEach(w => { if (!learned.has(w.n)) { learned.add(w.n); progress[w.n] = { learnedAt: Date.now(), stage: 0, nextReview: Date.now() + 86400000 }; } });
       save(); render();
@@ -310,7 +325,8 @@
       learned.delete(word.n); save(); moveWord(1);
     });
     document.getElementById('nextQuiz').addEventListener('click', () => { quizWordIndex++; renderQuiz(); });
-    document.getElementById('resumeButton').addEventListener('click', () => document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    document.getElementById('resumeButton').addEventListener('click', showStudy);
+    document.getElementById('backToBooklets').addEventListener('click', showBooklets);
     render();
   </script>
 </body>
