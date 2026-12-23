@@ -1,10 +1,10 @@
-# Anzim's JLPT Forest
+# Nursworld
 
 ### Grow your Japanese, one kanji at a time.
 
-**Anzim's JLPT Forest** is an interactive Japanese learning platform created for students preparing for the Japanese-Language Proficiency Test, from **N5 to N1**.
+**Nursworld** is an interactive Japanese learning platform created for students preparing for the Japanese-Language Proficiency Test, from **N5 to N1**.
 
-Japanese can feel overwhelming when kanji, vocabulary, and grammar are memorised as separate lists. Anzim's JLPT Forest takes a different approach: it shows how the language connects.
+Japanese can feel overwhelming when kanji, vocabulary, and grammar are memorised as separate lists. Nursworld takes a different approach: it shows how the language connects.
 
 At the heart of the platform is the **Kanji Tree**. Every kanji becomes the trunk of a living tree. Its readings, meanings, vocabulary, example sentences, and related expressions grow outward as branches. Learners can see how one character connects to many words, recognise recurring patterns, and build lasting memories through understanding—not rote memorisation alone.
 
