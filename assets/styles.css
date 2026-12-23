@@ -534,3 +534,46 @@ h1, h2, h3, p, a, strong { overflow-wrap: break-word; }
   .level-hero { padding-top: 30px; }
   .level-hero h1 { font-size: clamp(2.45rem, 13vw, 3.6rem); }
 }
+
+/* Animated vocabulary heading */
+.section-heading h2 {
+  position: relative;
+  display: inline-block;
+  isolation: isolate;
+  padding: .08em .28em .12em;
+  font-size: clamp(2.35rem, 4.6vw, 4rem);
+  line-height: 1.05;
+}
+.section-heading h2::before {
+  content: "";
+  position: absolute;
+  inset: 8% -2% 2%;
+  z-index: -1;
+  border-radius: 999px;
+  background: linear-gradient(110deg, rgba(159,214,174,.18), rgba(244,201,93,.42), rgba(111,190,143,.24), rgba(159,214,174,.18));
+  background-size: 240% 100%;
+  filter: blur(2px);
+  animation: vocabGlow 5s ease-in-out infinite;
+}
+.section-heading h2::after {
+  content: "";
+  position: absolute;
+  left: .28em; right: .28em; bottom: 0;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--green), var(--gold), var(--green));
+  background-size: 220% 100%;
+  animation: vocabLine 4s linear infinite;
+}
+@keyframes vocabGlow {
+  0%,100% { background-position: 0% 50%; transform: scaleX(.97); opacity: .72; }
+  50% { background-position: 100% 50%; transform: scaleX(1.03); opacity: 1; }
+}
+@keyframes vocabLine {
+  from { background-position: 0% 50%; }
+  to { background-position: 220% 50%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-heading h2::before,
+  .section-heading h2::after { animation: none; }
+}
