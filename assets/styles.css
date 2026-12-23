@@ -809,3 +809,13 @@ body.studying .dashboard-summary,body.studying .booklet-tools { display:none; }
 @media (max-width:560px) {
   .flashcard,.quiz-panel { min-height:520px; }
 }
+
+/* Smaller equal flashcard and quiz panels */
+.flashcard,.quiz-panel { min-height:460px; padding:clamp(22px,3vw,34px); }
+.flashcard-label { margin-top:22px; }
+.flashcard h3 { font-size:clamp(2.8rem,6vw,4.8rem); }
+.flash-meaning { margin:20px auto; padding:16px; }
+.quiz-question { margin-top:16px; }
+.quiz-word { margin-bottom:16px; }
+@media (max-width:900px) { .flashcard,.quiz-panel { min-height:430px; } }
+@media (max-width:560px) { .flashcard,.quiz-panel { min-height:420px; } }
