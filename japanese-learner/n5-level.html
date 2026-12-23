@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JLPT N5 vocabulary booklets: 802 words in calm, ad-free daily sets of 20 for busy students and workers.">
   <title>N5 Level | Nursworld</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=20261224-flashcard11">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261224-quiz12">
 </head>
 <body class="booklet-page">
   <header class="site-header">
@@ -89,6 +89,7 @@
           <h3>Words</h3>
           <div class="word-list" id="vocabGrid"></div>
         </aside>
+        <div class="study-right">
         <article class="flashcard" id="flashcard">
           <div class="flashcard-top"><span class="vocab-code" id="flashCode">N5-01</span><span id="flashPosition">1 / 20</span></div>
           <p class="flashcard-label">Japanese</p>
@@ -107,7 +108,20 @@
             <button type="button" id="nextWord">Next word →</button>
           </div>
         </article>
+        <section class="quiz-panel" aria-labelledby="quizTitle">
+          <div class="quiz-head">
+            <div><p class="eyebrow">Interactive Quiz</p><h3 id="quizTitle">Check your memory</h3></div>
+            <span id="quizScore">Score 0 / 0</span>
+          </div>
+          <p class="quiz-question" id="quizQuestion">What does this word mean?</p>
+          <div class="quiz-word" id="quizWord">～駅</div>
+          <div class="quiz-options" id="quizOptions"></div>
+          <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+          <button type="button" class="button primary" id="nextQuiz">Next quiz question →</button>
+        </section>
+        </div>
       </div>
+      <div class="motivation-banner">Make learning your passion. Every Japanese word you remember opens another door to your future.</div>
       <div class="study-actions">
         <button class="button secondary" type="button" id="prevBooklet">← Previous booklet</button>
         <button class="button primary" type="button" id="nextBooklet">Save &amp; Continue →</button>
@@ -138,11 +152,11 @@
       <button type="submit">Send message</button>
     </form>
   </footer>
-    <script src="../assets/n5-vocab-1.js?v=20261224-flashcard11"></script>
-  <script src="../assets/n5-vocab-2.js?v=20261224-flashcard11"></script>
-  <script src="../assets/n5-vocab-3.js?v=20261224-flashcard11"></script>
-  <script src="../assets/n5-vocab-4.js?v=20261224-flashcard11"></script>
-  <script src="../assets/app.js?v=20261224-flashcard11"></script>
+    <script src="../assets/n5-vocab-1.js?v=20261224-quiz12"></script>
+  <script src="../assets/n5-vocab-2.js?v=20261224-quiz12"></script>
+  <script src="../assets/n5-vocab-3.js?v=20261224-quiz12"></script>
+  <script src="../assets/n5-vocab-4.js?v=20261224-quiz12"></script>
+  <script src="../assets/app.js?v=20261224-quiz12"></script>
   <script>
     const words = window.N5_VOCAB || [];
     const perBooklet = 20;
@@ -230,7 +244,41 @@
       currentWord = Math.max(0, Math.min(currentWord + step, slice.length - 1));
       save(); render();
     }
-    function render() { renderBooklets(); renderStudy(); updateProgress(); }
+    let quizWordIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = 0;
+    function shuffle(items) { return [...items].sort(() => Math.random() - 0.5); }
+    function renderQuiz() {
+      const slice = words.slice(current * perBooklet, (current + 1) * perBooklet);
+      const word = slice[quizWordIndex % slice.length];
+      const wrong = shuffle(slice.filter(w => w.n !== word.n)).slice(0, 3);
+      const options = shuffle([word, ...wrong]);
+      document.getElementById('quizWord').textContent = `${word.display} · ${word.vocab}`;
+      document.getElementById('quizFeedback').textContent = '';
+      document.getElementById('quizScore').textContent = `Score ${quizScore} / ${quizAnswered}`;
+      const box = document.getElementById('quizOptions');
+      box.innerHTML = '';
+      options.forEach((option, index) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = `${String.fromCharCode(65 + index)}. ${option.meaning}`;
+        button.addEventListener('click', () => {
+          quizAnswered++;
+          const correct = option.n === word.n;
+          if (correct) quizScore++;
+          button.classList.add(correct ? 'correct' : 'wrong');
+          [...box.children].forEach(child => child.disabled = true);
+          document.getElementById('quizFeedback').textContent = correct ? '✓ Correct. Well done!' : `Not yet. Correct answer: ${word.meaning}`;
+          document.getElementById('quizScore').textContent = `Score ${quizScore} / ${quizAnswered}`;
+          if (correct) {
+            progress[word.n] = { ...(progress[word.n] || {}), status: 'quiz-correct', learnedAt: progress[word.n]?.learnedAt || Date.now(), stage: progress[word.n]?.stage || 0, nextReview: progress[word.n]?.nextReview || Date.now() + 86400000 };
+            learned.add(word.n); save(); updateProgress(); renderBooklets();
+          }
+        });
+        box.appendChild(button);
+      });
+    }
+    function render() { renderBooklets(); renderStudy(); renderQuiz(); updateProgress(); }
     document.getElementById('prevBooklet').addEventListener('click', () => { if (current > 0) { current--; currentWord = 0; save(); render(); } });
     document.getElementById('nextBooklet').addEventListener('click', () => { if (current < bookletCount - 1) { current++; currentWord = 0; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth' }); } });
     document.getElementById('markBooklet').addEventListener('click', () => {
@@ -261,6 +309,7 @@
       progress[word.n] = { ...(progress[word.n] || {}), status: 'unknown', learnedAt: progress[word.n]?.learnedAt || Date.now(), stage: 0, nextReview: Date.now() + 3600000 };
       learned.delete(word.n); save(); moveWord(1);
     });
+    document.getElementById('nextQuiz').addEventListener('click', () => { quizWordIndex++; renderQuiz(); });
     document.getElementById('resumeButton').addEventListener('click', () => document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }));
     render();
   </script>
