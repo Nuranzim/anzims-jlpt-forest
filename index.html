@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nursworld — grow your Japanese one kanji at a time. Interactive JLPT N5–N1 kanji trees, vocabulary, grammar, audio, flashcards, and quizzes.">
+  <meta name="description" content="Nursworld — grow your Japanese one kanji at a time. Interactive JLPT N5–N1 kanji trees, vocabulary, grammar, audio, flashcards, and interactive practice.">
   <title>Nursworld</title>
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -14,22 +14,31 @@
       <span><strong>Nursworld</strong><small>Grow your Japanese</small></span>
     </a>
     <nav aria-label="Main navigation">
-      <a href="#levels">Levels</a>
-      <a href="#tree">Kanji Tree</a>
-      <a href="#quiz">Quiz</a>
-      <a href="#about">About</a>
+      <a href="kanji-tree.html">Kanji Tree</a>
+      <span class="nav-dropdown">
+        <a href="japanese-learner.html">Japanese Learner</a>
+        <span class="dropdown-menu">
+          <a href="japanese-learner/n5-level.html">N5 Level</a>
+          <a href="japanese-learner/n4-level.html">N4 Level</a>
+          <a href="japanese-learner/n3-level.html">N3 Level</a>
+          <a href="japanese-learner/n2-level.html">N2 Level</a>
+          <a href="japanese-learner/n1-level.html">N1 Level</a>
+        </span>
+      </span>
+      <a href="about-me.html">About Me</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="hero">
+    <section class="hero reveal">
+      <div class="floating-kanji" aria-hidden="true"><span>語</span><span>学</span><span>生</span><span>日</span><span>本</span></div>
       <div class="hero-copy">
         <p class="eyebrow">JLPT N5 · N4 · N3 · N2 · N1</p>
         <h1>Grow your Japanese,<br><span>one kanji at a time.</span></h1>
         <p class="lead">Stop memorising disconnected lists. Explore each kanji as a tree—its readings form the roots, vocabulary grows as branches, and example sentences bring the whole tree to life.</p>
         <div class="hero-actions">
-          <a class="button primary" href="#tree">Explore the Kanji Tree</a>
-          <a class="button secondary" href="#quiz">Try a quiz</a>
+          <a class="button primary" href="kanji-tree.html">Explore the Kanji Tree</a>
+          <a class="button secondary" href="japanese-learner.html">Start Japanese Learner</a>
         </div>
         <dl class="stats" aria-label="Example website statistics">
           <div><dt>5</dt><dd>JLPT levels</dd></div>
@@ -49,17 +58,8 @@
       </div>
     </section>
 
-    <section class="section" id="levels">
-      <div class="section-heading">
-        <p class="eyebrow">Choose your path</p>
-        <h2>Five levels. One forest.</h2>
-        <p>Select a level to preview the kind of kanji and vocabulary you will study.</p>
-      </div>
-      <div class="level-grid" id="levelGrid"></div>
-      <article class="level-preview" id="levelPreview" aria-live="polite"></article>
-    </section>
 
-    <section class="section tree-section" id="tree">
+    <section class="section tree-section reveal" id="tree">
       <div class="section-heading">
         <p class="eyebrow">Interactive example</p>
         <h2>The Kanji Tree</h2>
@@ -107,7 +107,7 @@
       </article>
     </section>
 
-    <section class="section features">
+    <section class="section features reveal">
       <div class="section-heading">
         <p class="eyebrow">Learn actively</p>
         <h2>More than a dictionary</h2>
@@ -120,28 +120,10 @@
       </div>
     </section>
 
-    <section class="section quiz-section" id="quiz">
-      <div class="quiz-card">
-        <div>
-          <p class="eyebrow">Quick practice</p>
-          <h2>Test your Japanese</h2>
-          <p>Choose the correct meaning. Your score updates immediately.</p>
-          <p class="score">Score: <strong id="score">0 / 0</strong></p>
-        </div>
-        <div class="quiz-box">
-          <p class="quiz-label">What does this word mean?</p>
-          <p class="quiz-word" id="quizWord">言語</p>
-          <p class="quiz-reading" id="quizReading">げんご · gengo</p>
-          <div class="quiz-options" id="quizOptions"></div>
-          <p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
-          <button class="button secondary" id="nextQuestion" type="button" hidden>Next question</button>
-        </div>
-      </div>
-    </section>
 
-    <section class="section about" id="about">
+    <section class="section about reveal" id="about-me">
       <div>
-        <p class="eyebrow">Our vision</p>
+        <p class="eyebrow">About Me</p>
         <h2>A free forest for Japanese learners everywhere.</h2>
       </div>
       <div>

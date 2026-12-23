@@ -198,14 +198,29 @@ function renderQuiz() {
   });
 }
 
-document.getElementById("speakKanji").addEventListener("click", () => speakJapanese(kanjiData[selectedKanji].speak));
-document.getElementById("speakExample").addEventListener("click", () => speakJapanese(kanjiData[selectedKanji].example.japanese));
-document.getElementById("nextQuestion").addEventListener("click", () => {
-  quizIndex = (quizIndex + 1) % quizQuestions.length;
-  renderQuiz();
+const speakKanjiButton = document.getElementById("speakKanji");
+if (speakKanjiButton) {
+  speakKanjiButton.addEventListener("click", () => speakJapanese(kanjiData[selectedKanji].speak));
+}
+const speakExampleButton = document.getElementById("speakExample");
+if (speakExampleButton) {
+  speakExampleButton.addEventListener("click", () => speakJapanese(kanjiData[selectedKanji].example.japanese));
+}
+document.querySelectorAll("[data-speak]").forEach(button => {
+  button.addEventListener("click", () => speakJapanese(button.dataset.speak));
 });
 
-renderLevels();
-renderKanjiPicker();
-renderKanjiTree();
-renderQuiz();
+if (document.getElementById("kanjiPicker")) {
+  renderKanjiPicker();
+  renderKanjiTree();
+}
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(element => revealObserver.observe(element));

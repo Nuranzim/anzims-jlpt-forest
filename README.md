@@ -44,3 +44,17 @@ Because JLPT does not publish official vocabulary, kanji, or grammar lists, leve
 Our vision is to create a free, welcoming, and effective learning forest for Japanese students everywhere—especially learners who need affordable, high-quality resources to achieve their educational and professional goals.
 
 **Plant the seed. Grow the branches. Master Japanese.**
+
+## Website pages
+
+- Home
+- Kanji Tree
+- Japanese Learner
+  - N5 Level
+  - N4 Level
+  - N3 Level
+  - N2 Level
+  - N1 Level
+- About Me
+
+The design includes floating kanji, animated forest colours, scroll-reveal sections, interactive cards, a Japanese Learner dropdown menu, and browser-based Japanese audio.
