@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JLPT N5 vocabulary booklets: 802 words in calm, ad-free daily sets of 20 for busy students and workers.">
   <title>N5 Level | Nursworld</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=20261224-resume10">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261224-flashcard11">
 </head>
 <body class="booklet-page">
   <header class="site-header">
@@ -34,7 +34,6 @@
     <section class="booklet-hero">
       <div>
         <h1>N5 <span>Beginner</span> <em>🌱 Vocabulary</em></h1>
-        <p>Learn 802 essential N5 words in a calm, personal rhythm — no ads, no interruptions, just you and your Japanese.</p>
       </div>
       <div class="hero-badges" aria-label="Nursworld promises">
         <span>🌿 Ad-free</span><span>🔒 Free forever</span><span>📚 802 words · 20 a day</span>
@@ -76,7 +75,7 @@
       <div class="booklet-grid" id="bookletGrid"></div>
     </section>
 
-    <section class="study-panel" id="studyPanel" aria-live="polite">
+    <section class="study-panel flashcard-study" id="studyPanel" aria-live="polite">
       <div class="study-head">
         <div>
           <p class="eyebrow" id="studyKicker">Week 1 · Day 1</p>
@@ -85,27 +84,71 @@
         </div>
         <button class="button secondary" type="button" id="markBooklet">✓ Mark booklet complete</button>
       </div>
-      <div class="vocab-grid" id="vocabGrid"></div>
+      <div class="flashcard-layout">
+        <aside class="word-column" aria-label="Words in this booklet">
+          <h3>Words</h3>
+          <div class="word-list" id="vocabGrid"></div>
+        </aside>
+        <article class="flashcard" id="flashcard">
+          <div class="flashcard-top"><span class="vocab-code" id="flashCode">N5-01</span><span id="flashPosition">1 / 20</span></div>
+          <p class="flashcard-label">Japanese</p>
+          <h3 id="flashWord">～駅</h3>
+          <p class="flash-reading" id="flashReading">～えき</p>
+          <p class="flash-romaji" id="flashRomaji">~eki</p>
+          <button type="button" class="listen-button" id="flashListen">🔊 Listen</button>
+          <div class="flash-meaning"><span>Meaning</span><strong id="flashMeaning">... station</strong></div>
+          <div class="flash-actions">
+            <button type="button" class="flash-action review" id="reviewButton">↻ Review</button>
+            <button type="button" class="flash-action memorized" id="memorizedButton">✓ I memorized</button>
+            <button type="button" class="flash-action unknown" id="unknownButton">? I don't know</button>
+          </div>
+          <div class="flash-nav">
+            <button type="button" id="prevWord">← Previous word</button>
+            <button type="button" id="nextWord">Next word →</button>
+          </div>
+        </article>
+      </div>
       <div class="study-actions">
-        <button class="button secondary" type="button" id="prevBooklet">← Previous</button>
+        <button class="button secondary" type="button" id="prevBooklet">← Previous booklet</button>
         <button class="button primary" type="button" id="nextBooklet">Save &amp; Continue →</button>
       </div>
     </section>
   </main>
-  <footer>
-    <strong>Nursworld</strong>
-    <span>Free, ad-free Japanese learning for calm, steady progress.</span>
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <strong>Nursworld</strong>
+      <span>Free, ad-free Japanese learning for calm, steady progress.</span>
+      <div class="social-buttons" aria-label="Social media">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="YouTube">▶</a>
+        <a href="#" aria-label="Threads">@</a>
+      </div>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="../kanji-tree.html">Kanji Tree</a>
+      <a href="../japanese-learner.html">Japanese Learner</a>
+      <a href="../about-me.html">About Me</a>
+      <a href="../donate.html">Donate</a>
+    </nav>
+    <form class="contact-form" action="mailto:anzim@muse.ai" method="post" enctype="text/plain">
+      <h2>Contact</h2>
+      <label>Your email<input type="email" name="email" required placeholder="you@example.com"></label>
+      <label>Message<textarea name="message" required rows="3" placeholder="Write your message"></textarea></label>
+      <button type="submit">Send message</button>
+    </form>
   </footer>
-    <script src="../assets/n5-vocab-1.js?v=20261224-resume10"></script>
-  <script src="../assets/n5-vocab-2.js?v=20261224-resume10"></script>
-  <script src="../assets/n5-vocab-3.js?v=20261224-resume10"></script>
-  <script src="../assets/n5-vocab-4.js?v=20261224-resume10"></script>
-  <script src="../assets/app.js?v=20261224-resume10"></script>
+    <script src="../assets/n5-vocab-1.js?v=20261224-flashcard11"></script>
+  <script src="../assets/n5-vocab-2.js?v=20261224-flashcard11"></script>
+  <script src="../assets/n5-vocab-3.js?v=20261224-flashcard11"></script>
+  <script src="../assets/n5-vocab-4.js?v=20261224-flashcard11"></script>
+  <script src="../assets/app.js?v=20261224-flashcard11"></script>
   <script>
     const words = window.N5_VOCAB || [];
     const perBooklet = 20;
     const bookletCount = Math.ceil(words.length / perBooklet);
     let current = Number(localStorage.getItem('nursworld-n5-booklet') || 0);
+    let currentWord = Number(localStorage.getItem('nursworld-n5-word') || 0);
     let progress = JSON.parse(localStorage.getItem('nursworld-n5-progress') || '{}');
     const oldLearned = JSON.parse(localStorage.getItem('nursworld-n5-learned') || '[]');
     oldLearned.forEach(n => { if (!progress[n]) progress[n] = { learnedAt: Date.now(), stage: 0, nextReview: Date.now() + 86400000 }; });
@@ -119,6 +162,7 @@
     }
     function save() {
       localStorage.setItem('nursworld-n5-booklet', String(current));
+      localStorage.setItem('nursworld-n5-word', String(currentWord));
       localStorage.setItem('nursworld-n5-learned', JSON.stringify([...learned]));
       localStorage.setItem('nursworld-n5-progress', JSON.stringify(progress));
     }
@@ -140,7 +184,7 @@
         button.type = 'button';
         button.className = 'booklet-card' + (i === current ? ' active' : '') + (done === slice.length ? ' complete' : '');
         button.innerHTML = `<span class="booklet-icon">📖</span><span class="booklet-week">Week ${week} · Day ${day}</span><strong>Booklet ${i + 1}</strong><span>${slice[0].code} – ${slice[slice.length - 1].code}</span><span class="booklet-count">${slice.length} words</span><span class="booklet-progress"><i style="width:${slice.length ? done / slice.length * 100 : 0}%"></i></span><span class="booklet-status">${done === slice.length ? '✓ Complete' : done ? `${done}/${slice.length} learned` : 'Start learning →'}</span>`;
-        button.addEventListener('click', () => { current = i; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        button.addEventListener('click', () => { current = i; currentWord = 0; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
         grid.appendChild(button);
       }
     }
@@ -153,39 +197,42 @@
     }
     function renderStudy() {
       const slice = words.slice(current * perBooklet, (current + 1) * perBooklet);
+      currentWord = Math.max(0, Math.min(currentWord, slice.length - 1));
       const { week, day } = weekDay(current);
       document.getElementById('studyKicker').textContent = `Week ${week} · Day ${day}`;
       document.getElementById('studyTitle').textContent = `Booklet ${current + 1}`;
       document.getElementById('studyMeta').textContent = `Words ${slice[0].code} to ${slice[slice.length - 1].code} · ${slice.length} words`;
       vocabGrid.innerHTML = '';
-      slice.forEach(word => {
-        const card = document.createElement('article');
-        card.className = 'vocab-card' + (learned.has(word.n) ? ' learned' : '');
-        card.innerHTML = `<div class="vocab-top"><span class="vocab-code">${word.code}</span><button type="button" class="learn-toggle" aria-label="Mark ${word.vocab} as learned">${learned.has(word.n) ? '✓' : '○'}</button></div><h3>${word.display}</h3><p class="vocab-reading">${word.vocab}</p><p class="vocab-romaji">${word.romaji}</p><p class="vocab-meaning">${word.meaning}</p><button type="button" class="listen-button">🔊 Listen</button>`;
-        card.querySelector('.listen-button').addEventListener('click', () => speak(word.vocab));
-        card.querySelector('.learn-toggle').addEventListener('click', () => {
-          if (!learned.has(word.n)) {
-            learned.add(word.n);
-            progress[word.n] = { learnedAt: Date.now(), stage: 0, nextReview: Date.now() + reviewIntervals[0] * 86400000 };
-          } else if (progress[word.n] && progress[word.n].nextReview <= Date.now()) {
-            const stage = Math.min((progress[word.n].stage || 0) + 1, reviewIntervals.length - 1);
-            progress[word.n].stage = stage;
-            progress[word.n].lastReviewedAt = Date.now();
-            progress[word.n].nextReview = Date.now() + reviewIntervals[stage] * 86400000;
-          } else {
-            learned.delete(word.n);
-            delete progress[word.n];
-          }
-          save(); render();
-        });
-        vocabGrid.appendChild(card);
+      slice.forEach((word, index) => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = 'word-list-item' + (index === currentWord ? ' active' : '') + (learned.has(word.n) ? ' learned' : '');
+        item.innerHTML = `<span>${word.code}</span><strong>${word.display}</strong><small>${word.meaning}</small><em>${learned.has(word.n) ? '✓' : ''}</em>`;
+        item.addEventListener('click', () => { currentWord = index; save(); render(); });
+        vocabGrid.appendChild(item);
       });
+      const word = slice[currentWord];
+      document.getElementById('flashCode').textContent = word.code;
+      document.getElementById('flashPosition').textContent = `${currentWord + 1} / ${slice.length}`;
+      document.getElementById('flashWord').textContent = word.display;
+      document.getElementById('flashReading').textContent = word.vocab;
+      document.getElementById('flashRomaji').textContent = word.romaji;
+      document.getElementById('flashMeaning').textContent = word.meaning;
+      document.getElementById('flashcard').classList.toggle('learned', learned.has(word.n));
       document.getElementById('prevBooklet').disabled = current === 0;
       document.getElementById('nextBooklet').disabled = current === bookletCount - 1;
+      document.getElementById('prevWord').disabled = currentWord === 0;
+      document.getElementById('nextWord').disabled = currentWord === slice.length - 1;
+    }
+    function currentSliceWord() { return words[current * perBooklet + currentWord]; }
+    function moveWord(step) {
+      const slice = words.slice(current * perBooklet, (current + 1) * perBooklet);
+      currentWord = Math.max(0, Math.min(currentWord + step, slice.length - 1));
+      save(); render();
     }
     function render() { renderBooklets(); renderStudy(); updateProgress(); }
-    document.getElementById('prevBooklet').addEventListener('click', () => { if (current > 0) { current--; save(); render(); } });
-    document.getElementById('nextBooklet').addEventListener('click', () => { if (current < bookletCount - 1) { current++; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth' }); } });
+    document.getElementById('prevBooklet').addEventListener('click', () => { if (current > 0) { current--; currentWord = 0; save(); render(); } });
+    document.getElementById('nextBooklet').addEventListener('click', () => { if (current < bookletCount - 1) { current++; currentWord = 0; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth' }); } });
     document.getElementById('markBooklet').addEventListener('click', () => {
       words.slice(current * perBooklet, (current + 1) * perBooklet).forEach(w => { if (!learned.has(w.n)) { learned.add(w.n); progress[w.n] = { learnedAt: Date.now(), stage: 0, nextReview: Date.now() + 86400000 }; } });
       save(); render();
@@ -195,6 +242,25 @@
       button.classList.add('active');
       localStorage.setItem('nursworld-learner-type', button.dataset.learner);
     }));
+    document.getElementById('flashListen').addEventListener('click', () => speak(currentSliceWord().vocab));
+    document.getElementById('prevWord').addEventListener('click', () => moveWord(-1));
+    document.getElementById('nextWord').addEventListener('click', () => moveWord(1));
+    document.getElementById('reviewButton').addEventListener('click', () => {
+      const word = currentSliceWord();
+      progress[word.n] = { ...(progress[word.n] || {}), status: 'review', learnedAt: progress[word.n]?.learnedAt || Date.now(), stage: 0, nextReview: Date.now() + 86400000 };
+      learned.add(word.n); save(); moveWord(1);
+    });
+    document.getElementById('memorizedButton').addEventListener('click', () => {
+      const word = currentSliceWord();
+      const stage = Math.min((progress[word.n]?.stage || 0) + 1, reviewIntervals.length - 1);
+      progress[word.n] = { learnedAt: progress[word.n]?.learnedAt || Date.now(), lastReviewedAt: Date.now(), status: 'memorized', stage, nextReview: Date.now() + reviewIntervals[stage] * 86400000 };
+      learned.add(word.n); save(); moveWord(1);
+    });
+    document.getElementById('unknownButton').addEventListener('click', () => {
+      const word = currentSliceWord();
+      progress[word.n] = { ...(progress[word.n] || {}), status: 'unknown', learnedAt: progress[word.n]?.learnedAt || Date.now(), stage: 0, nextReview: Date.now() + 3600000 };
+      learned.delete(word.n); save(); moveWord(1);
+    });
     document.getElementById('resumeButton').addEventListener('click', () => document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }));
     render();
   </script>
