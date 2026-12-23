@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JLPT N5 vocabulary booklets: 802 words in calm, ad-free daily sets of 20 for busy students and workers.">
   <title>N5 Level | Nursworld</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=20261224-studyview13">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261224-professional14">
 </head>
 <body class="booklet-page">
   <header class="site-header">
@@ -35,9 +35,7 @@
       <div>
         <h1>N5 <span>Beginner</span> <em>🌱 Vocabulary</em></h1>
       </div>
-      <div class="hero-badges" aria-label="Nursworld promises">
-        <span>🌿 Ad-free</span><span>🔒 Free forever</span><span>📚 802 words · 20 a day</span>
-      </div>
+      <div class="hero-badges" aria-label="Course summary"><span>802 words · 41 booklets · 20 words a day</span></div>
     </section>
 
     <section class="personal-panel" aria-label="Personalise your booklet">
@@ -67,6 +65,19 @@
       </div>
     </section>
 
+    <section class="dashboard-summary" id="dashboardSummary" aria-label="Learning summary">
+      <article><span>Learned</span><strong id="summaryLearned">0</strong><small>of 802 words</small></article>
+      <article><span>Review today</span><strong id="summaryReview">0</strong><small>words due</small></article>
+      <article><span>Unknown</span><strong id="summaryUnknown">0</strong><small>needs practice</small></article>
+      <article><span>Current booklet</span><strong id="summaryBooklet">Week 1 · Day 1</strong><small id="summaryRemaining">20 words remaining</small></article>
+      <article><span>Study plan</span><strong id="summaryPlan">41 study days</strong><small id="summaryFinish">at 10 minutes a day</small></article>
+    </section>
+
+    <section class="booklet-tools" aria-label="Search and filter booklets">
+      <label>Search vocabulary<input type="search" id="vocabSearch" placeholder="Japanese, kana, romaji, or English"></label>
+      <label>Filter<select id="bookletFilter"><option value="all">All booklets</option><option value="not-started">Not started</option><option value="in-progress">In progress</option><option value="complete">Complete</option><option value="review">Has review words</option></select></label>
+      <p id="searchResult" aria-live="polite"></p>
+    </section>
     <section aria-labelledby="bookletsTitle" id="bookletsSection">
       <div class="booklet-section-head">
         <h2 id="bookletsTitle">Choose your booklet</h2>
@@ -153,11 +164,11 @@
       <button type="submit">Send message</button>
     </form>
   </footer>
-    <script src="../assets/n5-vocab-1.js?v=20261224-studyview13"></script>
-  <script src="../assets/n5-vocab-2.js?v=20261224-studyview13"></script>
-  <script src="../assets/n5-vocab-3.js?v=20261224-studyview13"></script>
-  <script src="../assets/n5-vocab-4.js?v=20261224-studyview13"></script>
-  <script src="../assets/app.js?v=20261224-studyview13"></script>
+    <script src="../assets/n5-vocab-1.js?v=20261224-professional14"></script>
+  <script src="../assets/n5-vocab-2.js?v=20261224-professional14"></script>
+  <script src="../assets/n5-vocab-3.js?v=20261224-professional14"></script>
+  <script src="../assets/n5-vocab-4.js?v=20261224-professional14"></script>
+  <script src="../assets/app.js?v=20261224-professional14"></script>
   <script>
     const words = window.N5_VOCAB || [];
     const perBooklet = 20;
@@ -194,13 +205,34 @@
       document.getElementById('memorizedCount').textContent = slice.filter(w => learned.has(w.n)).length;
       document.getElementById('unknownCount').textContent = statuses.filter(x => x === 'unknown').length;
       document.getElementById('dueCount').textContent = due;
+      const { week, day } = weekDay(current);
+      const remaining = slice.filter(w => !learned.has(w.n)).length;
+      document.getElementById('resumeButton').textContent = `▶ Continue Week ${week} · Day ${day}`;
+      document.getElementById('summaryLearned').textContent = learned.size;
+      document.getElementById('summaryReview').textContent = due;
+      document.getElementById('summaryUnknown').textContent = Object.values(progress).filter(item => item.status === 'unknown').length;
+      document.getElementById('summaryBooklet').textContent = `Week ${week} · Day ${day}`;
+      document.getElementById('summaryRemaining').textContent = `${remaining} words remaining in this booklet`;
+      const minutes = Number(document.getElementById('studyTime').value.match(/\d+/)?.[0] || 10);
+      const wordsPerDay = minutes <= 5 ? 10 : minutes <= 10 ? 20 : minutes <= 15 ? 30 : 40;
+      const studyDays = Math.ceil((words.length - learned.size) / wordsPerDay);
+      document.getElementById('summaryPlan').textContent = `${studyDays} study days`;
+      document.getElementById('summaryFinish').textContent = `${wordsPerDay} words a day · ${minutes} minutes a day`;
     }
     function renderBooklets() {
       grid.innerHTML = '';
+      const query = (document.getElementById('vocabSearch')?.value || '').trim().toLowerCase();
+      const filter = document.getElementById('bookletFilter')?.value || 'all';
+      let visible = 0;
       for (let i = 0; i < bookletCount; i++) {
         const slice = words.slice(i * perBooklet, (i + 1) * perBooklet);
         const done = slice.filter(w => learned.has(w.n)).length;
         const { week, day } = weekDay(i);
+        const matchesSearch = !query || slice.some(w => [w.display,w.vocab,w.romaji,w.meaning,w.code].join(' ').toLowerCase().includes(query));
+        const hasReview = slice.some(w => progress[w.n]?.status === 'review' || progress[w.n]?.status === 'unknown');
+        const matchesFilter = filter === 'all' || (filter === 'not-started' && done === 0) || (filter === 'in-progress' && done > 0 && done < slice.length) || (filter === 'complete' && done === slice.length) || (filter === 'review' && hasReview);
+        if (!matchesSearch || !matchesFilter) continue;
+        visible++;
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'booklet-card' + (i === current ? ' active' : '') + (done === slice.length ? ' complete' : '');
@@ -208,6 +240,8 @@
         button.addEventListener('click', () => { current = i; currentWord = 0; quizWordIndex = 0; save(); render(); showStudy(); });
         grid.appendChild(button);
       }
+      const result = document.getElementById('searchResult');
+      if (result) result.textContent = query || filter !== 'all' ? `${visible} booklet${visible === 1 ? '' : 's'} found` : '';
     }
     function speak(text) {
       if (!('speechSynthesis' in window)) return;
@@ -324,6 +358,9 @@
       progress[word.n] = { ...(progress[word.n] || {}), status: 'unknown', learnedAt: progress[word.n]?.learnedAt || Date.now(), stage: 0, nextReview: Date.now() + 3600000 };
       learned.delete(word.n); save(); moveWord(1);
     });
+    document.getElementById('vocabSearch').addEventListener('input', renderBooklets);
+    document.getElementById('bookletFilter').addEventListener('change', renderBooklets);
+    document.getElementById('studyTime').addEventListener('change', updateProgress);
     document.getElementById('nextQuiz').addEventListener('click', () => { quizWordIndex++; renderQuiz(); });
     document.getElementById('resumeButton').addEventListener('click', showStudy);
     document.getElementById('backToBooklets').addEventListener('click', showBooklets);
