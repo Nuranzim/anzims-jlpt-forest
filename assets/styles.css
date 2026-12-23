@@ -683,3 +683,5 @@ body { background: radial-gradient(circle at top right, rgba(159,214,174,.22), t
   .study-actions { flex-direction: column; }
   .study-actions .button { width: 100%; }
 }
+.progress-days { justify-content: flex-start; gap: 10px; flex-wrap: wrap; }
+.progress-days span { width: auto; height: auto; padding: 6px 10px; border-radius: 999px; font-size: .85rem; }
