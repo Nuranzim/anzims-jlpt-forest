@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Start with everyday Japanese: greetings, numbers, time, family, school, food, and simple sentences.">
+  <meta name="description" content="JLPT N5 vocabulary booklets: 802 words in calm, ad-free daily sets of 20 for busy students and workers.">
   <title>N5 Level | Nursworld</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=20261223-mission7">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261224-n5-booklets8">
 </head>
-<body>
+<body class="booklet-page">
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="Nursworld home">
-      <span class="brand-mark" aria-hidden="true">森</span>
-      <span><strong>Nursworld</strong><small>Grow your Japanese</small></span>
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 64 64" role="img"><circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="3"/><path d="M18 43c10-2 20-10 25-25-15 1-26 9-28 22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M18 43c7-8 15-15 25-25M20 45c8 2 17-1 24-8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></span>
+      <span><strong>Nursworld</strong><small>Learn Japanese · Free forever</small></span>
     </a>
     <nav aria-label="Main navigation">
       <a href="../kanji-tree.html">Kanji Tree</a>
@@ -29,29 +29,155 @@
       <a class="donate-button" href="../donate.html">♥ Donate</a>
     </nav>
   </header>
-  <main>
-    <section class="page-hero level-hero reveal">
-      <h1>N5 <span>Beginner</span></h1>
+  <main class="booklet-main">
+    <p class="breadcrumb">Japanese Learner <span>›</span> N5 <span>›</span> Vocabulary</p>
+    <section class="booklet-hero">
+      <div>
+        <h1>N5 <span>Beginner</span> <em>🌱 Vocabulary</em></h1>
+        <p>Learn 802 essential N5 words in a calm, personal rhythm — no ads, no interruptions, just you and your Japanese.</p>
+      </div>
+      <div class="hero-badges" aria-label="Nursworld promises">
+        <span>🌿 Ad-free</span><span>🔒 Free forever</span><span>📚 802 words · 20 a day</span>
+      </div>
     </section>
-    <section class="section">
-      <div class="study-grid"><article class="study-card reveal"><h3>学校</h3><p>がっこう · gakkō</p><strong>school</strong><button type="button" data-speak="学校">▶ Listen</button></article>
-<article class="study-card reveal"><h3>先生</h3><p>せんせい · sensei</p><strong>teacher</strong><button type="button" data-speak="先生">▶ Listen</button></article>
-<article class="study-card reveal"><h3>日本語</h3><p>にほんご · nihongo</p><strong>Japanese language</strong><button type="button" data-speak="日本語">▶ Listen</button></article>
-<article class="study-card reveal"><h3>今日</h3><p>きょう · kyō</p><strong>today</strong><button type="button" data-speak="今日">▶ Listen</button></article></div>
-      <article class="grammar-card reveal">
-        <p class="eyebrow">Grammar spotlight</p>
-        <h2>〜です / 〜ます</h2>
-        <p class="grammar-japanese">私は学生です。</p>
-        <p class="romaji">Watashi wa gakusei desu.</p>
-        <p>I am a student.</p>
-        <button class="button primary" type="button" data-speak="私は学生です。">▶ Listen to the sentence</button>
-      </article>
+
+    <section class="personal-panel" aria-label="Personalise your booklet">
+      <div class="personal-intro">
+        <span class="panel-icon" aria-hidden="true">📖</span>
+        <div><h2>Your Vocabulary Booklets</h2><p>Personalised for you — you can change this anytime.</p></div>
+      </div>
+      <div class="personal-choice">
+        <span>I am a</span>
+        <div class="segmented" role="group" aria-label="Learner type">
+          <button type="button" class="active" data-learner="Student">🎓 Student</button>
+          <button type="button" data-learner="Worker">💼 Worker</button>
+        </div>
+      </div>
+      <label class="time-choice">I have
+        <select id="studyTime" aria-label="Study time per day">
+          <option>5 minutes a day</option>
+          <option selected>10 minutes a day</option>
+          <option>15 minutes a day</option>
+          <option>20 minutes a day</option>
+        </select>
+      </label>
+      <div class="progress-box">
+        <div class="progress-label"><strong id="progressText">0 of 802 words learned</strong><span id="progressPercent">0% complete</span></div>
+        <div class="progress-track"><span id="progressBar"></span></div>
+        <div class="progress-days" aria-hidden="true"><span>✓</span><span>✓</span><span>◎</span><span></span><span></span><span></span><span></span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="bookletsTitle">
+      <div class="booklet-section-head">
+        <h2 id="bookletsTitle">Choose your booklet</h2>
+        <p>4 booklets in each row · 20 words in each booklet</p>
+      </div>
+      <div class="booklet-grid" id="bookletGrid"></div>
+    </section>
+
+    <section class="study-panel" id="studyPanel" aria-live="polite">
+      <div class="study-head">
+        <div>
+          <p class="eyebrow" id="studyKicker">Week 1 · Day 1</p>
+          <h2 id="studyTitle">Booklet 1</h2>
+          <p id="studyMeta">Words N5-01 to N5-20</p>
+        </div>
+        <button class="button secondary" type="button" id="markBooklet">✓ Mark booklet complete</button>
+      </div>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <div class="study-actions">
+        <button class="button secondary" type="button" id="prevBooklet">← Previous</button>
+        <button class="button primary" type="button" id="nextBooklet">Save &amp; Continue →</button>
+      </div>
     </section>
   </main>
   <footer>
     <strong>Nursworld</strong>
-    <span>Plant the seed. Grow the branches. Master Japanese.</span>
+    <span>Free, ad-free Japanese learning for calm, steady progress.</span>
   </footer>
-  <script src="../assets/app.js?v=20261223-mission7"></script>
+    <script src="../assets/n5-vocab-1.js?v=20261224-n5-booklets8"></script>
+  <script src="../assets/n5-vocab-2.js?v=20261224-n5-booklets8"></script>
+  <script src="../assets/n5-vocab-3.js?v=20261224-n5-booklets8"></script>
+  <script src="../assets/n5-vocab-4.js?v=20261224-n5-booklets8"></script>
+  <script src="../assets/app.js?v=20261224-n5-booklets8"></script>
+  <script>
+    const words = window.N5_VOCAB || [];
+    const perBooklet = 20;
+    const bookletCount = Math.ceil(words.length / perBooklet);
+    let current = Number(localStorage.getItem('nursworld-n5-booklet') || 0);
+    let learned = new Set(JSON.parse(localStorage.getItem('nursworld-n5-learned') || '[]'));
+    const grid = document.getElementById('bookletGrid');
+    const vocabGrid = document.getElementById('vocabGrid');
+
+    function weekDay(index) {
+      return { week: Math.floor(index / 7) + 1, day: (index % 7) + 1 };
+    }
+    function save() {
+      localStorage.setItem('nursworld-n5-booklet', String(current));
+      localStorage.setItem('nursworld-n5-learned', JSON.stringify([...learned]));
+    }
+    function updateProgress() {
+      const pct = words.length ? Math.round(learned.size / words.length * 100) : 0;
+      document.getElementById('progressText').textContent = `${learned.size} of ${words.length} words learned`;
+      document.getElementById('progressPercent').textContent = `${pct}% complete`;
+      document.getElementById('progressBar').style.width = pct + '%';
+    }
+    function renderBooklets() {
+      grid.innerHTML = '';
+      for (let i = 0; i < bookletCount; i++) {
+        const slice = words.slice(i * perBooklet, (i + 1) * perBooklet);
+        const done = slice.filter(w => learned.has(w.n)).length;
+        const { week, day } = weekDay(i);
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'booklet-card' + (i === current ? ' active' : '') + (done === slice.length ? ' complete' : '');
+        button.innerHTML = `<span class="booklet-icon">📖</span><span class="booklet-week">Week ${week} · Day ${day}</span><strong>Booklet ${i + 1}</strong><span>${slice[0].code} – ${slice[slice.length - 1].code}</span><span class="booklet-count">${slice.length} words</span><span class="booklet-progress"><i style="width:${slice.length ? done / slice.length * 100 : 0}%"></i></span><span class="booklet-status">${done === slice.length ? '✓ Complete' : done ? `${done}/${slice.length} learned` : 'Start learning →'}</span>`;
+        button.addEventListener('click', () => { current = i; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+        grid.appendChild(button);
+      }
+    }
+    function speak(text) {
+      if (!('speechSynthesis' in window)) return;
+      speechSynthesis.cancel();
+      const utterance = new SpeechSynthesisUtterance(text.replace(/[～〜]/g, ''));
+      utterance.lang = 'ja-JP'; utterance.rate = 0.85;
+      speechSynthesis.speak(utterance);
+    }
+    function renderStudy() {
+      const slice = words.slice(current * perBooklet, (current + 1) * perBooklet);
+      const { week, day } = weekDay(current);
+      document.getElementById('studyKicker').textContent = `Week ${week} · Day ${day}`;
+      document.getElementById('studyTitle').textContent = `Booklet ${current + 1}`;
+      document.getElementById('studyMeta').textContent = `Words ${slice[0].code} to ${slice[slice.length - 1].code} · ${slice.length} words`;
+      vocabGrid.innerHTML = '';
+      slice.forEach(word => {
+        const card = document.createElement('article');
+        card.className = 'vocab-card' + (learned.has(word.n) ? ' learned' : '');
+        card.innerHTML = `<div class="vocab-top"><span class="vocab-code">${word.code}</span><button type="button" class="learn-toggle" aria-label="Mark ${word.vocab} as learned">${learned.has(word.n) ? '✓' : '○'}</button></div><h3>${word.display}</h3><p class="vocab-reading">${word.vocab}</p><p class="vocab-romaji">${word.romaji}</p><p class="vocab-meaning">${word.meaning}</p><button type="button" class="listen-button">🔊 Listen</button>`;
+        card.querySelector('.listen-button').addEventListener('click', () => speak(word.vocab));
+        card.querySelector('.learn-toggle').addEventListener('click', () => {
+          learned.has(word.n) ? learned.delete(word.n) : learned.add(word.n);
+          save(); render();
+        });
+        vocabGrid.appendChild(card);
+      });
+      document.getElementById('prevBooklet').disabled = current === 0;
+      document.getElementById('nextBooklet').disabled = current === bookletCount - 1;
+    }
+    function render() { renderBooklets(); renderStudy(); updateProgress(); }
+    document.getElementById('prevBooklet').addEventListener('click', () => { if (current > 0) { current--; save(); render(); } });
+    document.getElementById('nextBooklet').addEventListener('click', () => { if (current < bookletCount - 1) { current++; save(); render(); document.getElementById('studyPanel').scrollIntoView({ behavior: 'smooth' }); } });
+    document.getElementById('markBooklet').addEventListener('click', () => {
+      words.slice(current * perBooklet, (current + 1) * perBooklet).forEach(w => learned.add(w.n));
+      save(); render();
+    });
+    document.querySelectorAll('[data-learner]').forEach(button => button.addEventListener('click', () => {
+      document.querySelectorAll('[data-learner]').forEach(b => b.classList.remove('active'));
+      button.classList.add('active');
+      localStorage.setItem('nursworld-learner-type', button.dataset.learner);
+    }));
+    render();
+  </script>
 </body>
 </html>
