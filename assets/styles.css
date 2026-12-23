@@ -490,3 +490,20 @@ h1, h2, h3, p, a, strong { overflow-wrap: break-word; }
   .level-switcher a { flex: 1 1 42%; text-align: center; }
   .floating-kanji span { width: 44px; height: 44px; font-size: 21px; }
 }
+
+/* Header donate button */
+.site-header nav .donate-button {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 11px 19px; color: #3d2c05; background: linear-gradient(135deg, #f4c95d, #ffd978);
+  border: 1px solid rgba(122, 88, 10, .18); border-radius: 999px;
+  box-shadow: 0 10px 24px rgba(217, 164, 65, .28);
+  font-weight: 950; white-space: nowrap;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.site-header nav .donate-button:hover {
+  color: #3d2c05; transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 14px 30px rgba(217, 164, 65, .38);
+}
+@media (max-width: 820px) {
+  .site-header nav .donate-button { width: 100%; margin-top: 8px; padding: 14px 19px; }
+}
