@@ -840,3 +840,5 @@ body.studying .dashboard-summary,body.studying .booklet-tools { display:none; }
 .quiz-feedback { margin:12px 0; }
 @media (max-width:900px) { .flashcard,.quiz-panel { min-height:360px; } }
 @media (max-width:560px) { .flashcard,.quiz-panel { min-height:340px; } }
+
+.social-buttons svg { width:22px; height:22px; fill:currentColor; }
