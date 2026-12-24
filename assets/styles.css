@@ -842,3 +842,12 @@ body.studying .dashboard-summary,body.studying .booklet-tools { display:none; }
 @media (max-width:560px) { .flashcard,.quiz-panel { min-height:340px; } }
 
 .social-buttons svg { width:22px; height:22px; fill:currentColor; }
+
+/* N5 Kanji section */
+.kanji-readings { display:grid; grid-template-columns:1fr 1fr .55fr; gap:12px; max-width:760px; margin:18px auto; }
+.kanji-readings div { padding:14px; border-radius:16px; background:#eef3ea; }
+.kanji-readings span { display:block; color:#6b7a6e; font-size:.78rem; font-weight:950; text-transform:uppercase; letter-spacing:.08em; }
+.kanji-readings strong { display:block; margin-top:6px; color:var(--deep-green); }
+.kanji-mission { max-width:680px; margin:16px auto; padding:14px 18px; border:1px dashed rgba(47,125,79,.4); border-radius:16px; background:#fff8e6; color:#6b4d12; font-weight:850; }
+body.studying #kanjiDaysSection { display:none; }
+@media (max-width:560px){.kanji-readings{grid-template-columns:1fr}}
