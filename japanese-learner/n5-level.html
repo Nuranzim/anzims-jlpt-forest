@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="JLPT N5 vocabulary booklets: 802 words in calm, ad-free daily sets of 20 for busy students and workers.">
   <title>N5 Level | Nursworld</title>
-  <link rel="stylesheet" href="../assets/styles.css?v=20261225-kanji21">
+  <link rel="stylesheet" href="../assets/styles.css?v=20261225-kanji-section22">
 </head>
 <body class="booklet-page">
   <header class="site-header">
@@ -18,7 +18,6 @@
         <a href="../japanese-learner.html">Japanese Learner</a>
         <span class="dropdown-menu">
           <a href="../japanese-learner/n5-level.html">N5 Level</a>
-          <a href="../japanese-learner/n5-kanji.html">N5 Kanji</a>
           <a href="../japanese-learner/n4-level.html">N4 Level</a>
           <a href="../japanese-learner/n3-level.html">N3 Level</a>
           <a href="../japanese-learner/n2-level.html">N2 Level</a>
@@ -139,6 +138,48 @@
         <button class="button primary" type="button" id="nextBooklet">Save &amp; Continue →</button>
       </div>
     </section>
+
+    <section id="kanjiSection" class="kanji-section">
+
+    <section class="booklet-hero kanji-section-hero"><div><h1>Kanji in <span>5 Minutes</span> <em>漢字</em></h1><p>Learn one kanji family a day. No ads. No interruptions.</p></div><div class="hero-badges"><span>82 kanji · 10 a day · 9 days</span></div></section>
+    <section class="personal-panel">
+      <div class="personal-intro"><span class="panel-icon">漢</span><div><h2>Your Kanji Plan</h2><p>Personalised for busy students and workers.</p></div></div>
+      <div class="personal-choice"><span>I am a</span><div class="segmented"><button type="button" class="active" data-type="Student">🎓 Student</button><button type="button" data-type="Worker">💼 Worker</button></div></div>
+      <label class="time-choice">I have<select id="kanjiTime"><option>5 minutes a day</option><option>10 minutes a day</option><option>15 minutes a day</option></select></label>
+      <div class="progress-box"><div class="progress-label"><strong id="kanjiProgressText">0 of 82 kanji learned</strong><span id="kanjiProgressPercent">0% complete</span></div><div class="progress-track"><span id="kanjiProgressBar"></span></div><div class="progress-days"><span id="kanjiDue">0 to review today</span><span>Saved on this device</span></div><button type="button" class="resume-button" id="kanjiResume">▶ Continue where I stopped</button></div>
+    </section>
+    <section class="dashboard-summary">
+      <article><span>Learned</span><strong id="kLearned">0</strong><small>of 82 kanji</small></article>
+      <article><span>Review today</span><strong id="kReview">0</strong><small>kanji due</small></article>
+      <article><span>Unknown</span><strong id="kUnknown">0</strong><small>needs practice</small></article>
+      <article><span>Today</span><strong id="kToday">Day 1</strong><small>10 kanji</small></article>
+      <article><span>Method</span><strong>5 min</strong><small>See → Hear → Write → Use → Recall</small></article>
+    </section>
+    <section id="kanjiDaysSection"><div class="booklet-section-head"><h2>Choose your kanji day</h2><p>10 kanji each day · final day 2 kanji</p></div><div class="booklet-grid" id="kanjiDayGrid"></div></section>
+    <section class="study-panel flashcard-study" id="kanjiStudy">
+      <div class="study-head"><div><p class="eyebrow" id="kanjiKicker">Day 1</p><h2 id="kanjiTitle">Kanji Day 1</h2><p id="kanjiMeta">K5-01 to K5-10</p></div><div class="study-head-actions"><button class="button secondary" type="button" id="kanjiBack">← All days</button><button class="button secondary" type="button" id="kanjiComplete">✓ Mark day complete</button></div></div>
+      <div class="flashcard-layout">
+        <aside class="word-column"><h3>Kanji</h3><div class="word-list" id="kanjiList"></div></aside>
+        <div class="study-right">
+          <article class="flashcard kanji-flashcard">
+            <div class="flashcard-top"><span class="vocab-code" id="kCode">K5-01</span><span id="kPosition">1 / 10</span></div>
+            <p class="flashcard-label">Kanji</p><h3 id="kChar">日</h3>
+            <p class="flash-reading" id="kMeaning">day, sun, Japan</p>
+            <div class="kanji-readings"><div><span>On’yomi</span><strong id="kOn">にち nichi</strong></div><div><span>Kun’yomi</span><strong id="kKun">ひ hi</strong></div><div><span>Strokes</span><strong id="kStrokes">4</strong></div></div>
+            <p class="kanji-mission" id="kMission">Student mission: use this kanji in one class sentence today.</p>
+            <button type="button" class="listen-button" id="kListen">🔊 Listen</button>
+            <div class="flash-actions"><button type="button" class="flash-action review" id="kReviewBtn">↻ Review</button><button type="button" class="flash-action memorized" id="kMemorizedBtn">✓ I memorized</button><button type="button" class="flash-action unknown" id="kUnknownBtn">? I don't know</button></div>
+            <div class="flash-counts"><span>↻ Review: <strong id="kReviewCount">0</strong></span><span>✓ Memorized: <strong id="kMemorizedCount">0</strong></span><span>? Don't know: <strong id="kUnknownCount">0</strong></span></div>
+            <div class="flash-nav"><button type="button" id="kPrev">← Previous</button><button type="button" id="kNext">Next →</button></div>
+          </article>
+          <section class="quiz-panel"><div class="quiz-head"><div><p class="eyebrow">Interactive Quiz</p><h3>Check your memory</h3></div><span id="kQuizScore">Score 0 / 0</span></div><p class="quiz-question">What does this kanji mean?</p><div class="quiz-word" id="kQuizWord">日</div><div class="quiz-options" id="kQuizOptions"></div><p class="quiz-feedback" id="kQuizFeedback"></p><button type="button" class="button primary" id="kNextQuiz">Next quiz question →</button></section>
+        </div>
+      </div>
+      <div class="motivation-banner">One kanji today is stronger than one hundred kanji tomorrow.</div>
+      <div class="study-actions"><button class="button secondary" type="button" id="kPrevDay">← Previous day</button><button class="button primary" type="button" id="kNextDay">Save & Continue →</button></div>
+    </section>
+  
+    </section>
   </main>
   <footer class="site-footer">
     <div class="footer-brand">
@@ -162,11 +203,11 @@
       <button type="submit">Send message</button>
     </form>
   </footer>
-    <script src="../assets/n5-vocab-1.js?v=20261225-kanji21"></script>
-  <script src="../assets/n5-vocab-2.js?v=20261225-kanji21"></script>
-  <script src="../assets/n5-vocab-3.js?v=20261225-kanji21"></script>
-  <script src="../assets/n5-vocab-4.js?v=20261225-kanji21"></script>
-  <script src="../assets/app.js?v=20261225-kanji21"></script>
+    <script src="../assets/n5-vocab-1.js?v=20261225-kanji-section22"></script>
+  <script src="../assets/n5-vocab-2.js?v=20261225-kanji-section22"></script>
+  <script src="../assets/n5-vocab-3.js?v=20261225-kanji-section22"></script>
+  <script src="../assets/n5-vocab-4.js?v=20261225-kanji-section22"></script>
+  <script src="../assets/app.js?v=20261225-kanji-section22"></script>
   <script>
     const words = window.N5_VOCAB || [];
     const perBooklet = 20;
@@ -363,6 +404,78 @@
     document.getElementById('resumeButton').addEventListener('click', showStudy);
     document.getElementById('backToBooklets').addEventListener('click', showBooklets);
     render();
+  </script>
+<script src="../assets/n5-kanji.js?v=20261225-kanji-section22"></script>
+  <script src="../assets/app.js?v=20261225-kanji-section22"></script>
+  <script>
+    const kanji = window.N5_KANJI || [];
+    const perDay = 10, dayCount = Math.ceil(kanji.length / perDay);
+    let kDay = Number(localStorage.getItem('nursworld-n5-kanji-day') || 0);
+    let kIndex = Number(localStorage.getItem('nursworld-n5-kanji-index') || 0);
+    let kProgress = JSON.parse(localStorage.getItem('nursworld-n5-kanji-progress') || '{}');
+    let kLearned = new Set(Object.keys(kProgress).filter(n => kProgress[n].status === 'memorized').map(Number));
+    let kLearnerType = localStorage.getItem('nursworld-learner-type') || 'Student';
+    let kQuizIndex = 0, kQuizScore = 0, kQuizAnswered = 0;
+    const kIntervals = [1,3,7,14,30,90,180,365];
+    function kSlice() { return kanji.slice(kDay*perDay,(kDay+1)*perDay); }
+    function kCurrent() { return kSlice()[kIndex]; }
+    function kSave() { localStorage.setItem('nursworld-n5-kanji-day',kDay); localStorage.setItem('nursworld-n5-kanji-index',kIndex); localStorage.setItem('nursworld-n5-kanji-progress',JSON.stringify(kProgress)); }
+    function kSpeak(text) { if (!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(text); u.lang='ja-JP'; u.rate=.85; speechSynthesis.speak(u); }
+    function kShuffle(a){return [...a].sort(()=>Math.random()-.5)}
+    function kUpdate() {
+      const due = Object.values(kProgress).filter(x=>x.nextReview<=Date.now()).length;
+      const pct = Math.round(kLearned.size/kanji.length*100);
+      kanjiProgressText.textContent = `${kLearned.size} of ${kanji.length} kanji kLearned`;
+      kanjiProgressPercent.textContent = `${pct}% complete`;
+      kanjiProgressBar.style.width = pct+'%';
+      kanjiDue.textContent = `${due} to review today`;
+      kLearned.textContent = kLearned.size; kReview.textContent = due;
+      kUnknown.textContent = Object.values(kProgress).filter(x=>x.status==='unknown').length;
+      kToday.textContent = `Day ${kDay+1}`;
+      kanjiResume.textContent = `▶ Continue Day ${kDay+1}`;
+      const s=kSlice();
+      kReviewCount.textContent=s.filter(x=>kProgress[x.n]?.status==='review').length;
+      kMemorizedCount.textContent=s.filter(x=>kLearned.has(x.n)).length;
+      kUnknownCount.textContent=s.filter(x=>kProgress[x.n]?.status==='unknown').length;
+    }
+    function kRenderDays() {
+      kanjiDayGrid.innerHTML='';
+      for(let i=0;i<dayCount;i++){
+        const s=kanji.slice(i*perDay,(i+1)*perDay), done=s.filter(x=>kLearned.has(x.n)).length;
+        const b=document.createElement('button'); b.type='button'; b.className='booklet-card'+(i===kDay?' active':'')+(done===s.length?' complete':'');
+        b.innerHTML=`<span class="booklet-icon">漢</span><span class="booklet-week">Day ${i+1}</span><strong>Kanji Day ${i+1}</strong><span>${s[0].code} – ${s[s.length-1].code}</span><span class="booklet-count">${s.length} kanji</span><span class="booklet-progress"><i style="width:${done/s.length*100}%"></i></span><span class="booklet-status">${done===s.length?'✓ Complete':done?done+'/'+s.length+' kLearned':'Start learning →'}</span>`;
+        b.onclick=()=>{kDay=i;kIndex=0;kQuizIndex=0;kSave();kRender();document.body.classList.add('studying');window.scrollTo({top:0,behavior:'smooth'})};
+        kanjiDayGrid.appendChild(b);
+      }
+    }
+    function kRenderStudy() {
+      const s=kSlice(); kIndex=Math.max(0,Math.min(kIndex,s.length-1));
+      kanjiKicker.textContent=`Day ${kDay+1}`; kanjiTitle.textContent=`Kanji Day ${kDay+1}`; kanjiMeta.textContent=`${s[0].code} to ${s[s.length-1].code} · ${s.length} kanji`;
+      kanjiList.innerHTML='';
+      s.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.className='word-list-item'+(i===kIndex?' active':'')+(kLearned.has(x.n)?' kLearned':'');b.innerHTML=`<span>${x.code}</span><strong>${x.kanji}</strong><small>${x.meaning}</small><em>${kLearned.has(x.n)?'✓':''}</em>`;b.onclick=()=>{kIndex=i;kSave();kRender()};kanjiList.appendChild(b)});
+      const x=kCurrent();
+      kCode.textContent=x.code; kPosition.textContent=`${kIndex+1} / ${s.length}`; kChar.textContent=x.kanji; kMeaning.textContent=x.meaning; kOn.textContent=x.on; kKun.textContent=x.kun; kStrokes.textContent=x.strokes;
+      kMission.textContent = kLearnerType==='Worker' ? `Worker mission: find ${x.kanji} in one work message, sign, or document today.` : `Student mission: use ${x.kanji} in one class sentence today.`;
+      kPrev.disabled=kIndex===0; kNext.disabled=kIndex===s.length-1; kPrevDay.disabled=kDay===0; kNextDay.disabled=kDay===dayCount-1;
+    }
+    function kRenderQuiz() {
+      const s=kSlice(), x=s[kQuizIndex%s.length], options=kShuffle([x,...shuffle(s.filter(y=>y.n!==x.n)).slice(0,3)]);
+      kQuizWord.textContent=x.kanji; kQuizFeedback.textContent=''; kQuizScore.textContent=`Score ${kQuizScore} / ${kQuizAnswered}`; kQuizOptions.innerHTML='';
+      options.forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=`${String.fromCharCode(65+i)}. ${o.meaning}`;b.onclick=()=>{kQuizAnswered++;const ok=o.n===x.n;if(ok){kQuizScore++;kProgress[x.n]={...(kProgress[x.n]||{}),status:'memorized',nextReview:Date.now()+86400000};kLearned.add(x.n);kSave()}b.classList.add(ok?'correct':'wrong');[...kQuizOptions.children].forEach(c=>c.disabled=true);kQuizFeedback.textContent=ok?'✓ Correct. Well done!':`Not yet. Correct answer: ${x.meaning}`;kQuizScore.textContent=`Score ${kQuizScore} / ${kQuizAnswered}`;kUpdate();kRenderDays()};kQuizOptions.appendChild(b)});
+    }
+    function kRender(){kRenderDays();kRenderStudy();kRenderQuiz();kUpdate()}
+    function kMove(step){kIndex=Math.max(0,Math.min(kIndex+step,kSlice().length-1));kSave();kRender()}
+    function kMark(status){const x=kCurrent();const stage=status==='memorized'?Math.min((kProgress[x.n]?.stage||0)+1,kIntervals.length-1):0;kProgress[x.n]={status,stage,learnedAt:kProgress[x.n]?.learnedAt||Date.now(),nextReview:Date.now()+(status==='unknown'?3600000:kIntervals[stage]*86400000)};if(status==='memorized')kLearned.add(x.n);else kLearned.delete(x.n);kSave();kMove(1)}
+    kReviewBtn.onclick=()=>kMark('review'); kMemorizedBtn.onclick=()=>kMark('memorized'); kUnknownBtn.onclick=()=>kMark('unknown');
+    kPrev.onclick=()=>kMove(-1); kNext.onclick=()=>kMove(1); kNextQuiz.onclick=()=>{kQuizIndex++;kRenderQuiz()};
+    kListen.onclick=()=>kSpeak(kCurrent().kanji);
+    kanjiBack.onclick=()=>{document.body.classList.remove('studying');document.getElementById('kanjiDaysSection').scrollIntoView({behavior:'smooth'})};
+    kanjiResume.onclick=()=>{document.body.classList.add('studying');window.scrollTo({top:0,behavior:'smooth'})};
+    kanjiComplete.onclick=()=>{kSlice().forEach(x=>{kProgress[x.n]={status:'memorized',stage:0,learnedAt:Date.now(),nextReview:Date.now()+86400000};kLearned.add(x.n)});kSave();kRender()};
+    kPrevDay.onclick=()=>{if(kDay>0){day--;kIndex=0;kSave();kRender()}};
+    kNextDay.onclick=()=>{if(kDay<dayCount-1){kDay++;kIndex=0;kSave();kRender();window.scrollTo({top:0,behavior:'smooth'})}};
+    document.querySelectorAll('[data-type]').forEach(b=>{b.classList.toggle('active',b.dataset.type===kLearnerType);b.onclick=()=>{kLearnerType=b.dataset.type;localStorage.setItem('nursworld-learner-type',kLearnerType);document.querySelectorAll('[data-type]').forEach(x=>x.classList.toggle('active',x===b));kRenderStudy()}});
+    kRender();
   </script>
 </body>
 </html>

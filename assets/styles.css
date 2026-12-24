@@ -851,3 +851,9 @@ body.studying .dashboard-summary,body.studying .booklet-tools { display:none; }
 .kanji-mission { max-width:680px; margin:16px auto; padding:14px 18px; border:1px dashed rgba(47,125,79,.4); border-radius:16px; background:#fff8e6; color:#6b4d12; font-weight:850; }
 body.studying #kanjiDaysSection { display:none; }
 @media (max-width:560px){.kanji-readings{grid-template-columns:1fr}}
+
+/* Kanji section inside N5 page */
+.kanji-section { margin-top:72px; padding-top:56px; border-top:2px solid rgba(47,125,79,.16); }
+.kanji-section-hero { margin-top:0; }
+body.studying .kanji-section .personal-panel,
+body.studying .kanji-section .dashboard-summary { display:none; }
