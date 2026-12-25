@@ -54,8 +54,8 @@
           <option>5 minutes a day</option>
           <option selected>10 minutes a day</option>
           <option>15 minutes a day</option>
-          <option>20 minutes a day</option>
-        </select>
+          <option>20 minutes a day</option><option value="custom">Custom time…</option>
+        </select><span class="custom-time" id="customTimeBox" hidden><input type="number" id="customMinutes" min="1" max="240" value="25" aria-label="Custom minutes per day"><span>minutes a day</span><button type="button" id="applyCustomTime">Apply</button></span>
       </label>
       <div class="progress-box">
         <div class="progress-label"><strong id="progressText">0 of 802 words learned</strong><span id="progressPercent">0% complete</span></div>
@@ -253,8 +253,8 @@
       document.getElementById('summaryUnknown').textContent = Object.values(progress).filter(item => item.status === 'unknown').length;
       document.getElementById('summaryBooklet').textContent = `Week ${week} · Day ${day}`;
       document.getElementById('summaryRemaining').textContent = `${remaining} words remaining in this booklet`;
-      const minutes = Number(document.getElementById('studyTime').value.match(/\d+/)?.[0] || 10);
-      const wordsPerDay = minutes <= 5 ? 10 : minutes <= 10 ? 20 : minutes <= 15 ? 30 : 40;
+      const studyTimeEl=document.getElementById('studyTime'); const minutes = studyTimeEl.value==='custom' ? Math.max(1,Math.min(240,Number(localStorage.getItem('nursworld-n5-custom-minutes')||25))) : Number(studyTimeEl.value.match(/\d+/)?.[0] || 10);
+      const wordsPerDay = Math.max(5, Math.round(minutes*2/5)*5);
       const studyDays = Math.ceil((words.length - learned.size) / wordsPerDay);
       document.getElementById('summaryPlan').textContent = `${studyDays} study days`;
       document.getElementById('summaryFinish').textContent = `${wordsPerDay} words a day · ${minutes} minutes a day`;
@@ -400,7 +400,10 @@
     });
     document.getElementById('vocabSearch').addEventListener('input', renderBooklets);
     document.getElementById('bookletFilter').addEventListener('change', renderBooklets);
-    document.getElementById('studyTime').addEventListener('change', updateProgress);
+    const studyTimeSelect=document.getElementById('studyTime'); const customBox=document.getElementById('customTimeBox'); const customInput=document.getElementById('customMinutes');
+    if(localStorage.getItem('nursworld-n5-custom-minutes')) customInput.value=localStorage.getItem('nursworld-n5-custom-minutes');
+    studyTimeSelect.addEventListener('change',()=>{customBox.hidden=studyTimeSelect.value!=='custom'; if(studyTimeSelect.value==='custom') customInput.focus(); updateProgress();});
+    document.getElementById('applyCustomTime').addEventListener('click',()=>{const m=Math.max(1,Math.min(240,Number(customInput.value||25))); customInput.value=m; localStorage.setItem('nursworld-n5-custom-minutes',m); updateProgress();});
     document.getElementById('nextQuiz').addEventListener('click', () => { quizWordIndex++; renderQuiz(); });
     document.getElementById('resumeButton').addEventListener('click', showStudy);
     document.getElementById('backToBooklets').addEventListener('click', showBooklets);
