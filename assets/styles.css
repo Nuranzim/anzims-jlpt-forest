@@ -857,3 +857,43 @@ body.studying #kanjiDaysSection { display:none; }
 .kanji-section-hero { margin-top:0; }
 body.studying .kanji-section .personal-panel,
 body.studying .kanji-section .dashboard-summary { display:none; }
+
+/* Kanji study mode + stroke popup */
+body.kanji-studying .booklet-main > *:not(#kanjiSection) { display:none; }
+body.kanji-studying #kanjiDaysSection { display:none; }
+body.kanji-studying .kanji-section .personal-panel,
+body.kanji-studying .kanji-section .dashboard-summary,
+body.kanji-studying .kanji-section-hero { display:none; }
+.stroke-count-button { margin-top:6px; border:0; background:transparent; color:var(--deep-green); font:inherit; font-weight:950; cursor:pointer; text-decoration:underline; }
+.stroke-modal { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:20px; background:rgba(18,38,27,.55); }
+.stroke-modal[hidden] { display:none; }
+.stroke-modal-card { position:relative; width:min(420px,100%); padding:28px; border-radius:28px; background:#fffdf7; text-align:center; box-shadow:0 24px 70px rgba(0,0,0,.25); }
+.stroke-modal-card svg { width:min(300px,80vw); height:auto; background:#eef3ea; border-radius:20px; }
+.stroke-close { position:absolute; top:14px; right:16px; border:0; background:transparent; font-size:2rem; cursor:pointer; color:var(--deep-green); }
+@keyframes strokeIn { to { opacity:1; } }
+
+/* Professional About Me page */
+.about-page{overflow:hidden}
+.about-hero-pro{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center;max-width:1180px;margin:0 auto;padding:72px 24px 56px}
+.about-hero-copy h1{font-size:clamp(2.8rem,6vw,5rem);line-height:1.02;margin:10px 0 18px;color:var(--deep-green)}
+.about-hero-copy h1 span{display:block;font-size:.42em;color:#2f7d4f;margin-top:10px}
+.about-actions{display:flex;gap:14px;flex-wrap:wrap;margin:26px 0}
+.about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.about-stats article{padding:16px;border-radius:18px;background:#eef3ea;text-align:center}
+.about-stats strong{display:block;font-size:1.35rem;color:var(--deep-green)}
+.about-stats span{font-size:.82rem;color:#5d6d61}
+.about-photo{margin:0;animation:aboutFloat 6s ease-in-out infinite}
+.about-photo img{width:100%;border-radius:32px;box-shadow:0 28px 70px rgba(23,61,42,.22);object-fit:cover}
+.about-photo figcaption{margin-top:14px;text-align:center;font-weight:850;color:var(--deep-green)}
+.floating-words span{position:absolute;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.82);color:#2f7d4f;font-weight:950;box-shadow:0 10px 30px rgba(23,61,42,.12);animation:aboutFloat 7s ease-in-out infinite}
+.floating-words span:nth-child(1){top:8%;left:42%}.floating-words span:nth-child(2){top:18%;right:4%;animation-delay:1s}.floating-words span:nth-child(3){bottom:16%;left:2%;animation-delay:2s}.floating-words span:nth-child(4){bottom:6%;right:38%;animation-delay:3s}
+@keyframes aboutFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.journey-timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;max-width:1180px;margin:0 auto;padding:0 24px}
+.journey-timeline article,.story-card,.interest-grid article{padding:26px;border-radius:26px;background:#fffdf7;border:1px solid rgba(47,125,79,.14);box-shadow:0 16px 40px rgba(23,61,42,.08);transition:transform .25s ease,box-shadow .25s ease}
+.journey-timeline article:hover,.story-card:hover,.interest-grid article:hover{transform:translateY(-6px);box-shadow:0 24px 55px rgba(23,61,42,.14)}
+.journey-timeline span{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--deep-green);color:#fff;font-weight:950}
+.about-story,.interest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;max-width:1180px;margin:0 auto;padding:0 24px}
+.interest-grid{grid-template-columns:repeat(3,1fr)}
+.interest-grid span{font-size:2rem}
+@media(max-width:900px){.about-hero-pro{grid-template-columns:1fr}.journey-timeline{grid-template-columns:repeat(2,1fr)}.interest-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.about-stats{grid-template-columns:repeat(2,1fr)}.journey-timeline,.about-story,.interest-grid{grid-template-columns:1fr}.floating-words{display:none}}
