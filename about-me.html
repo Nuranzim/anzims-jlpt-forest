@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="About Anzim Nur, creator of Nursworld, a connected Japanese learning forest for JLPT N5 to N1 learners.">
   <title>About Me | Nursworld</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="stylesheet" href="assets/styles.css?v=20261225-about25">
 </head>
 <body>
@@ -30,16 +31,25 @@
   </header>
   <main class="about-page">
     <section class="about-hero-pro">
-      <div class="floating-words" aria-hidden="true"><span>日本語</span><span>希望</span><span>学ぶ</span><span>未来</span></div>
+      
       <div class="about-hero-copy reveal">
         <p class="eyebrow">About Me</p>
         <h1>Anzim Nur <span>アンジムヌル</span></h1>
-        <p class="lead">Rohingya professional, researcher, and international cooperation graduate based in Japan — building free Japanese learning for busy people.</p>
-        <p>My journey has been shaped by displacement, education, resilience, and a strong belief in the transformative power of learning. I am passionate about public policy, international development, refugee protection, cross-cultural understanding, and creating educational opportunities for people from diverse backgrounds.</p>
+        <p class="lead">International Cooperation Policy graduate specializing in Rohingya development, refugee inclusion, and education for displaced communities.</p>
+        <p>My major connects public administration, humanitarian policy, and development practice — with a focus on durable solutions for Rohingya refugees: education, livelihoods, legal protection, accountability, and community-led development.</p>
         <div class="about-actions"><a class="button primary" href="japanese-learner/n5-level.html">Start Learning</a><a class="button secondary" href="donate.html">♥ Support Nursworld</a></div>
         <div class="about-stats"><article><strong>N5–N1</strong><span>JLPT levels</span></article><article><strong>802</strong><span>N5 words</span></article><article><strong>82</strong><span>N5 kanji</span></article><article><strong>Free</strong><span>No ads, ever</span></article></div>
       </div>
-      <figure class="about-photo reveal"><img src="assets/anzim-about.jpg" alt="Anzim Nur holding his certificate of completion"><figcaption>Education opens doors — even under difficult circumstances.</figcaption></figure>
+      <figure class="about-photo orbit-photo reveal"><img src="assets/anzim-about.png" alt="Anzim Nur holding his certificate of completion">
+<button type="button" class="orbit-chip c1">🌏 International Cooperation</button>
+<button type="button" class="orbit-chip c2">🕊️ Rohingya Development</button>
+<button type="button" class="orbit-chip c3">🎓 Refugee Education</button>
+<button type="button" class="orbit-chip c4">🏛️ Public Policy</button>
+<button type="button" class="orbit-chip c5">🤝 Inclusion</button>
+<figcaption id="orbitCaption">Tap a topic around my photo.</figcaption></figure>
+<script>
+document.querySelectorAll('.orbit-chip').forEach(chip=>chip.addEventListener('click',()=>{document.querySelectorAll('.orbit-chip').forEach(x=>x.classList.remove('active'));chip.classList.add('active');document.getElementById('orbitCaption').textContent=chip.textContent.trim()+' — a core focus of my major and work.';}));
+</script>
     </section>
 
     <section class="section">
@@ -62,7 +72,7 @@
     <section class="section">
       <div class="section-head reveal"><p class="eyebrow">Research Interests</p><h2>What I study and care about</h2></div>
       <div class="interest-grid">
-        <article class="reveal"><span>🕊️</span><h3>Refugee Protection &amp; Inclusion</h3><p>Education, employment, legal protection, and durable solutions.</p></article>
+        <article class="reveal"><span><img class="favicon-icon" src="assets/favicon.svg" alt=""></span><h3>Refugee Protection &amp; Inclusion</h3><p>Education, employment, legal protection, and durable solutions.</p></article>
         <article class="reveal"><span>🌏</span><h3>Rohingya Issues</h3><p>Displacement, accountability, international responses, and community development.</p></article>
         <article class="reveal"><span>🏛️</span><h3>Public Administration</h3><p>Governance, institutional effectiveness, and evidence-based policymaking.</p></article>
         <article class="reveal"><span>🎓</span><h3>Education &amp; Empowerment</h3><p>Scholarships and learning access for displaced communities.</p></article>

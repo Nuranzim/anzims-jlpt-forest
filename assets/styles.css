@@ -899,3 +899,11 @@ body.kanji-studying .kanji-section-hero { display:none; }
 @media(max-width:560px){.about-stats{grid-template-columns:repeat(2,1fr)}.journey-timeline,.about-story,.interest-grid{grid-template-columns:1fr}.floating-words{display:none}}
 
 .custom-time{display:flex;gap:8px;align-items:center;margin-top:10px}.custom-time input{width:90px;padding:12px;border:2px solid #173d2a;border-radius:999px;font-weight:900;color:#173d2a}.custom-time button{padding:12px 18px;border:0;border-radius:999px;background:#173d2a;color:#fff;font-weight:950;cursor:pointer}
+
+.orbit-photo{position:relative}
+.orbit-photo img{background:transparent}
+.orbit-chip{position:absolute;z-index:2;padding:10px 14px;border:1px solid rgba(47,125,79,.25);border-radius:999px;background:rgba(255,253,247,.94);color:#173d2a;font-weight:950;box-shadow:0 14px 34px rgba(23,61,42,.16);cursor:pointer;animation:aboutFloat 6s ease-in-out infinite}
+.orbit-chip:hover,.orbit-chip.active{background:#173d2a;color:#fff;transform:scale(1.06)}
+.orbit-chip.c1{top:4%;left:-4%}.orbit-chip.c2{top:18%;right:-5%;animation-delay:1s}.orbit-chip.c3{top:46%;left:-8%;animation-delay:2s}.orbit-chip.c4{bottom:20%;right:-4%;animation-delay:3s}.orbit-chip.c5{bottom:5%;left:4%;animation-delay:4s}
+.favicon-icon{width:42px;height:42px;border-radius:12px}
+@media(max-width:640px){.orbit-chip{font-size:.78rem;padding:8px 10px}.orbit-chip.c3{left:0}.orbit-chip.c1{left:0}.orbit-chip.c2,.orbit-chip.c4{right:0}}
