@@ -182,6 +182,58 @@
     </section>
   
     </section>
+<section id="grammarSection" class="kanji-section">
+<section class="booklet-hero kanji-section-hero"><div><h1>Grammar in <span>5 Minutes</span> <em>文法</em></h1><p>80 JLPT N5 grammar patterns. One pattern, one example, one mission.</p></div><div class="hero-badges"><span>80 patterns · 10 a day · 8 days</span></div></section>
+<section class="booklet-tools"><label>Search grammar<input type="search" id="grammarSearch" placeholder="Pattern, romaji, or English meaning"></label><p id="grammarResult" aria-live="polite"></p></section>
+<section><div class="booklet-section-head"><h2>Choose your grammar day</h2><p>10 patterns each day · tap a day to study</p></div><div class="booklet-grid" id="grammarDayGrid"></div></section>
+<section class="study-panel flashcard-study" id="grammarStudy">
+<div class="study-head"><div><p class="eyebrow" id="grammarKicker">Day 1</p><h2 id="grammarTitle">Grammar Day 1</h2><p id="grammarMeta">G5-01 to G5-10</p></div><div class="study-head-actions"><button class="button secondary" type="button" id="grammarBack">← All days</button></div></div>
+<div class="flashcard-layout">
+<aside class="word-column"><h3>Patterns</h3><div class="word-list" id="grammarList"></div></aside>
+<div class="study-right">
+<article class="flashcard kanji-flashcard">
+<div class="flashcard-top"><span class="vocab-code" id="gCode">G5-01</span><span id="gPosition">1 / 10</span></div>
+<p class="flashcard-label">Grammar Pattern</p><h3 id="gPattern" style="font-size:clamp(2rem,5vw,3.4rem)">ちゃいけない</h3>
+<p class="flash-reading" id="gRomaji">cha ikenai</p><p id="gMeaning"><strong>must not do</strong></p>
+<div class="kanji-readings"><div><span>Example</span><strong id="gExample"></strong></div><div><span>Meaning</span><strong id="gTranslation"></strong></div></div>
+<p class="kanji-mission" id="gMission">Mission: make your own sentence with this pattern today.</p>
+<button type="button" class="listen-button" id="gListen">🔊 Listen example</button>
+<div class="flash-actions"><button type="button" class="flash-action review" id="gReviewBtn">↻ Review</button><button type="button" class="flash-action memorized" id="gMemorizedBtn">✓ I memorized</button><button type="button" class="flash-action unknown" id="gUnknownBtn">? I don't know</button></div>
+<div class="flash-nav"><button type="button" id="gPrev">← Previous</button><button type="button" id="gNext">Next →</button></div>
+</article>
+<section class="quiz-panel"><div class="quiz-head"><div><p class="eyebrow">Interactive Quiz</p><h3>What does it mean?</h3></div><span id="gQuizScore">Score 0 / 0</span></div><div class="quiz-word" id="gQuizWord"></div><div class="quiz-options" id="gQuizOptions"></div><p class="quiz-feedback" id="gQuizFeedback"></p><button type="button" class="button primary" id="gNextQuiz">Next quiz question →</button></section>
+</div></div>
+<div class="motivation-banner">Grammar is the bridge between words and real Japanese.</div>
+</section></section>
+<script src="../assets/n5-grammar.js"></script>
+<script>
+(function(){
+const G=window.N5_GRAMMAR||[];let day=Number(localStorage.getItem('nursworld-n5-grammar-day')||0),idx=Number(localStorage.getItem('nursworld-n5-grammar-index')||0);
+let prog=JSON.parse(localStorage.getItem('nursworld-n5-grammar-progress')||'{}');let score=0,answered=0;
+const grid=document.getElementById('grammarDayGrid'),list=document.getElementById('grammarList');
+const slice=()=>G.slice(day*10,day*10+10),cur=()=>slice()[idx];
+function save(){localStorage.setItem('nursworld-n5-grammar-day',day);localStorage.setItem('nursworld-n5-grammar-index',idx);localStorage.setItem('nursworld-n5-grammar-progress',JSON.stringify(prog))}
+function renderDays(){grid.innerHTML='';const q=(document.getElementById('grammarSearch').value||'').toLowerCase();let shown=0;
+for(let d=0;d<8;d++){const s=G.slice(d*10,d*10+10);if(q&&!s.some(x=>(x.pattern+x.romaji+x.meaning).toLowerCase().includes(q)))continue;shown++;
+const done=s.filter(x=>prog[x.n]==='memorized').length;const b=document.createElement('button');b.type='button';b.className='booklet-card';
+b.innerHTML=`<span class="booklet-icon">文</span><span class="booklet-week">Day ${d+1}</span><strong>Grammar Day ${d+1}</strong><span>${s[0].code} – ${s[s.length-1].code}</span><span class="booklet-count">10 patterns</span><span class="booklet-progress"><i style="width:${done*10}%"></i></span><span class="booklet-status">${done===10?'✓ Complete':done?done+'/10 memorized':'Start learning →'}</span>`;
+b.onclick=()=>{day=d;idx=0;save();render();document.getElementById('grammarStudy').scrollIntoView({behavior:'smooth'})};grid.appendChild(b)}
+document.getElementById('grammarResult').textContent=q?shown+' day(s) match':'80 patterns · 8 days';}
+function quiz(){const x=cur();document.getElementById('gQuizWord').textContent=x.pattern;document.getElementById('gQuizFeedback').textContent='';
+const opts=[x,...G.filter(y=>y.n!==x.n).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5);const box=document.getElementById('gQuizOptions');box.innerHTML='';
+opts.forEach(o=>{const b=document.createElement('button');b.type='button';b.textContent=o.meaning;b.onclick=()=>{answered++;if(o.n===x.n){score++;prog[x.n]='memorized';document.getElementById('gQuizFeedback').textContent='✓ Correct!'}else{document.getElementById('gQuizFeedback').textContent='Try again — '+x.pattern+' = '+x.meaning}document.getElementById('gQuizScore').textContent=`Score ${score} / ${answered}`;save();renderDays()};box.appendChild(b)})}
+function render(){const s=slice(),x=cur();document.getElementById('grammarKicker').textContent='Day '+(day+1);document.getElementById('grammarTitle').textContent='Grammar Day '+(day+1);document.getElementById('grammarMeta').textContent=s[0].code+' to '+s[s.length-1].code+' · 10 patterns';
+list.innerHTML='';s.forEach((y,i)=>{const b=document.createElement('button');b.type='button';b.className='word-list-item'+(i===idx?' active':'');b.innerHTML=`<span>${y.code}</span><strong>${y.pattern}</strong><small>${y.meaning}</small><em>${prog[y.n]==='memorized'?'✓':''}</em>`;b.onclick=()=>{idx=i;save();render()};list.appendChild(b)});
+document.getElementById('gCode').textContent=x.code;document.getElementById('gPosition').textContent=(idx+1)+' / 10';document.getElementById('gPattern').textContent=x.pattern;document.getElementById('gRomaji').textContent=x.romaji;document.getElementById('gMeaning').innerHTML='<strong>'+x.meaning+'</strong>';document.getElementById('gExample').textContent=x.example;document.getElementById('gTranslation').textContent=x.translation;quiz();renderDays()}
+document.getElementById('grammarSearch').addEventListener('input',renderDays);
+document.getElementById('gPrev').onclick=()=>{idx=(idx+9)%10;save();render()};document.getElementById('gNext').onclick=()=>{idx=(idx+1)%10;save();render()};
+document.getElementById('gNextQuiz').onclick=quiz;
+document.getElementById('grammarBack').onclick=()=>grid.scrollIntoView({behavior:'smooth'});
+document.getElementById('gListen').onclick=()=>{const u=new SpeechSynthesisUtterance(cur().example);u.lang='ja-JP';speechSynthesis.speak(u)};
+[['gReviewBtn','review'],['gMemorizedBtn','memorized'],['gUnknownBtn','unknown']].forEach(([id,st])=>document.getElementById(id).onclick=()=>{prog[cur().n]=st;save();render()});
+render();
+})();
+</script>
   <div class="stroke-modal" id="strokeModal" hidden><div class="stroke-modal-card"><button type="button" class="stroke-close" id="strokeClose" aria-label="Close">×</button><h3 id="strokeTitle">Stroke order</h3><div id="strokeSvg"></div><p id="strokeCaption"></p><button type="button" class="button primary" id="strokeReplay">▶ Replay strokes</button></div></div>
   </main>
   <footer class="site-footer">
