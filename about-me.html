@@ -27,7 +27,14 @@
 .marquee{overflow:hidden;white-space:nowrap;background:#173d2a;color:#f7f3e8;padding:16px 0;font-weight:1000;letter-spacing:.08em}.marquee span{display:inline-block;animation:marquee 22s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
 .skill-pills{display:flex;flex-wrap:wrap;gap:12px}.skill-pills span{padding:13px 18px;border-radius:999px;background:#eef3ea;color:#173d2a;font-weight:950;transition:.25s}.skill-pills span:hover{background:#173d2a;color:#fff;transform:translateY(-3px)}
 .reveal-up{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}.reveal-up.in{opacity:1;transform:none}
-.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#2f7d4f,#d9a441);z-index:9999}.cine-hero-img{transition:transform .35s ease}.works-grid article{position:relative}.works-grid article::after{content:"↗";position:absolute;top:14px;right:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,253,247,.92);color:#173d2a;font-weight:1000}</style></head>
+.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#2f7d4f,#d9a441);z-index:9999}.cine-hero-img{transition:transform .35s ease}.works-grid article{position:relative}.works-grid article::after{content:"↗";position:absolute;top:14px;right:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,253,247,.92);color:#173d2a;font-weight:1000}.cine-hero{background:radial-gradient(circle at 50% 30%,#fff8e6 0,#dcebd8 38%,#f7f3e8 72%)}
+.cine-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(-120%);animation:shine 7s ease-in-out infinite;pointer-events:none}
+@keyframes shine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.cine-hero h1{animation:titleIn 1.2s ease both}@keyframes titleIn{from{opacity:0;letter-spacing:.08em;transform:translateY(28px)}to{opacity:1;letter-spacing:0;transform:none}}
+.cine-hero-img{animation:heroZoom 9s ease-in-out infinite alternate}@keyframes heroZoom{from{scale:1}to{scale:1.035}}
+.works-grid img,.focus-layout img{transition:transform .6s ease}.works-grid article:hover img{transform:scale(1.06)}
+.lets-talk>a{transition:.3s}.lets-talk>a:hover{letter-spacing:.03em;transform:scale(1.02)}
+</style></head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Nursworld home">
