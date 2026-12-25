@@ -27,7 +27,7 @@
 .marquee{overflow:hidden;white-space:nowrap;background:#173d2a;color:#f7f3e8;padding:16px 0;font-weight:1000;letter-spacing:.08em}.marquee span{display:inline-block;animation:marquee 22s linear infinite}@keyframes marquee{to{transform:translateX(-100%)}}
 .skill-pills{display:flex;flex-wrap:wrap;gap:12px}.skill-pills span{padding:13px 18px;border-radius:999px;background:#eef3ea;color:#173d2a;font-weight:950;transition:.25s}.skill-pills span:hover{background:#173d2a;color:#fff;transform:translateY(-3px)}
 .reveal-up{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}.reveal-up.in{opacity:1;transform:none}
-</style></head>
+.scroll-progress{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,#2f7d4f,#d9a441);z-index:9999}.cine-hero-img{transition:transform .35s ease}.works-grid article{position:relative}.works-grid article::after{content:"↗";position:absolute;top:14px;right:16px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:rgba(255,253,247,.92);color:#173d2a;font-weight:1000}</style></head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html" aria-label="Nursworld home">
@@ -49,7 +49,7 @@
       <a class="donate-button" href="donate.html">♥ Donate</a>
     </nav>
   </header>
-  <main class="cinematic-about">
+  <div class="scroll-progress" id="scrollProgress"></div><main class="cinematic-about">
 <section class="cine-hero">
   <p class="cine-eyebrow">International Cooperation Policy · Rohingya Development</p>
   <h1><span class="name-left">ANZIM</span><span class="name-right">NUR</span></h1>
@@ -91,7 +91,7 @@ document.querySelectorAll('[data-count]').forEach(el=>{let target=+el.dataset.co
 document.querySelectorAll('.focus-list button').forEach(b=>{let show=()=>{document.getElementById('focusImg').src=b.dataset.img;document.querySelectorAll('.focus-list button').forEach(x=>x.classList.remove('active'));b.classList.add('active')};b.addEventListener('mouseenter',show);b.addEventListener('click',show)});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});document.querySelectorAll('.cine-section,.cine-counters article,.works-grid article').forEach(el=>{el.classList.add('reveal-up');io.observe(el)});
 window.addEventListener('scroll',()=>{const img=document.querySelector('.cine-hero-img');if(img)img.style.transform=`translateY(${Math.min(60,scrollY*.08)}px)`},{passive:true});
-</script>
+window.addEventListener("scroll",()=>{const h=document.documentElement;document.getElementById("scrollProgress").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%"},{passive:true});</script>
 </main>
 <footer class="site-footer">
     <div class="footer-brand">
