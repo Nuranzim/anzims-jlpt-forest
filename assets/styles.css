@@ -925,3 +925,5 @@ body.kanji-studying .kanji-section-hero { display:none; }
 .lets-talk{background:#173d2a;color:#fff;text-align:center;padding:80px 20px}.lets-talk a{color:#fff}.lets-talk>a{display:block;font-size:clamp(3rem,10vw,7rem);font-weight:1000;text-decoration:none;line-height:1}.lets-talk div{display:flex;gap:18px;justify-content:center;margin-top:28px;font-weight:900}
 @media(max-width:900px){.works-grid{grid-template-columns:repeat(2,1fr)}.cine-counters{grid-template-columns:repeat(2,1fr)}.focus-layout{grid-template-columns:1fr}.name-left,.name-right{transform:none}}
 @media(max-width:560px){.works-grid{grid-template-columns:1fr}.cine-hero-img{margin-top:-30px}}
+
+.social-buttons a i{font-size:1.45rem}
