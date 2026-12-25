@@ -897,3 +897,5 @@ body.kanji-studying .kanji-section-hero { display:none; }
 .interest-grid span{font-size:2rem}
 @media(max-width:900px){.about-hero-pro{grid-template-columns:1fr}.journey-timeline{grid-template-columns:repeat(2,1fr)}.interest-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.about-stats{grid-template-columns:repeat(2,1fr)}.journey-timeline,.about-story,.interest-grid{grid-template-columns:1fr}.floating-words{display:none}}
+
+.custom-time{display:flex;gap:8px;align-items:center;margin-top:10px}.custom-time input{width:90px;padding:12px;border:2px solid #173d2a;border-radius:999px;font-weight:900;color:#173d2a}.custom-time button{padding:12px 18px;border:0;border-radius:999px;background:#173d2a;color:#fff;font-weight:950;cursor:pointer}
